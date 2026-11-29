@@ -685,6 +685,13 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
   "offer": {
    "name": "Protocolo MejorYoísta",
    "line": "21 días para dejar lo que te frena y cumplir lo que te prometes.",
+   "byArea": {
+    "A": "21 días para dejar eso que te jala, sin vivir aguantándote.",
+    "B": "21 días para volver a cumplir lo que te prometes.",
+    "C": "21 días para quitarle tus tardes y tus noches al celular.",
+    "D": "21 días para mover tu cuerpo todos los días, también los días sin ganas.",
+    "E": "21 días para dejar de quedarte callado."
+   },
    "byBand": [
     {
      "min": 80,
@@ -1147,7 +1154,8 @@ function fillOffer(R) {
     small.textContent = O.name.slice(0, cut);
     name.append(small, O.name.slice(cut));
   } else name.textContent = O.name;
-  $('offerLine').textContent = smart(O.line);
+  const low = R && R.lowest >= 0 ? DATA.areas[R.lowest] : null;            // his own lowest area names his own thing; a full score keeps the general line
+  $('offerLine').textContent = smart((low && O.byArea && O.byArea[low.key]) || O.line);
   $('offerBand').textContent = smart(R.offerLine);
   $('offerBand').hidden = !R.offerLine;
   const how = $('offerHow');
