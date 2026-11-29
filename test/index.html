@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e1424">
+<title>Test MejorYoísta · Mi Mejor Yo</title>
+<meta name="description" content="15 preguntas. Tu número, de 0 a 100. Lo que más te está frenando. Y por dónde empezar.">
+<meta property="og:title" content="Test MejorYoísta">
+<meta property="og:description" content="15 preguntas. Tu número, de 0 a 100. Lo que más te está frenando. Y por dónde empezar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1424'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23f4b63f' stroke-width='8'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e9e4d6'/%3E%3C/svg%3E">
+<style>
+:root {
+  --vh: 1vh;
+  --night: #080b14; --navy: #0e1424; --navy2: #141d33; --line: #2a3b56; --well: #1c283d;
+  --steel: #3c5a78; --steel-text: #9fb4cc; --ink: #05070d;
+  --cream: #f2ede4; --cream2: #d8d2c6; --muted: #8f9aac;
+  --gold: #f4b63f; --gold-hi: #ffce6e; --gold-deep: #9a680b;
+  --cyan: #78d2ff; --yo: #8aa4ff; --warn: #ff9b85;
+  --display: Impact, Haettenschweiler, "HelveticaNeue-CondensedBlack", "AvenirNextCondensed-Heavy", "Avenir Next Condensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--navy); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: calc(var(--vh) * 100);
+  font-family: var(--body); color: var(--cream);
+  background: radial-gradient(150% 70% at 50% -10%, #1b2945 0%, rgba(14, 20, 36, 0) 60%), var(--navy);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.app { max-width: 460px; margin: 0 auto; }
+.screen {
+  min-height: 100vh; min-height: calc(var(--vh) * 100); display: flex; flex-direction: column;
+  padding: calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));
+}
+.d { font-family: var(--display); font-weight: 800; font-synthesis: none; text-transform: uppercase; }
+
+/* the name of the channel, top left */
+.brand { display: flex; align-items: center; gap: 8px; font-size: 15px; letter-spacing: .07em; color: var(--cream); }
+.brand svg { width: 20px; height: 20px; flex: none; }
+.brand .sep { color: var(--steel); }
+
+/* first screen */
+#start .brand { position: relative; z-index: 2; }
+.art-box { position: relative; flex: 1 1 auto; min-height: 184px; max-height: calc(var(--vh) * 56); margin: calc(-34px - env(safe-area-inset-top)) -20px 0; }
+.art { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
+.title { margin-top: 2px; line-height: .92; color: var(--gold); font-size: clamp(46px, 15.6vw, 70px); letter-spacing: .004em;
+  text-shadow: 0 4px 0 var(--ink), 0 0 28px rgba(0, 0, 0, .6); }
+.title small { display: block; font-size: .5em; letter-spacing: .06em; color: var(--cream); margin-bottom: .1em; }
+.meta { margin-top: 12px; font-size: 17px; letter-spacing: .08em; color: var(--steel-text); }
+.gets { list-style: none; margin-top: 12px; display: grid; gap: 7px; }
+.gets li { position: relative; padding-left: 22px; font-size: 17px; font-weight: 650; line-height: 1.3; }
+.gets li::before { content: ""; position: absolute; left: 1px; top: .5em; width: 11px; height: 4px; border-radius: 2px; background: var(--gold); }
+.namebox { margin-top: clamp(14px, calc(var(--vh) * 2.6), 24px); }
+.name-label { display: block; font-size: 15px; font-weight: 750; letter-spacing: .01em; color: var(--cream2); }
+.name-input { display: block; width: 100%; height: 54px; margin-top: 7px; padding: 0 16px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--navy2); box-shadow: inset 0 2px 0 rgba(5, 7, 13, .5);
+  font: inherit; font-size: 18px; font-weight: 650; color: var(--cream); caret-color: var(--gold); outline: none;
+  -webkit-appearance: none; appearance: none; transition: border-color .15s; }
+.name-input:focus { border-color: var(--gold); }
+.name-input:focus-visible { outline: none; }   /* the gold border is its focus mark */
+.name-input[aria-invalid="true"] { border-color: var(--warn); }
+.name-error { margin-top: 7px; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--warn); }
+#go { margin-top: clamp(14px, calc(var(--vh) * 2.6), 26px); }
+#go.off { background: #3a4252; color: #a3abb9; box-shadow: 0 5px 0 #232a37; }
+#go.off:active { transform: none; box-shadow: 0 5px 0 #232a37; }
+.lockline { display: flex; align-items: center; gap: 14px; margin-top: clamp(16px, calc(var(--vh) * 3), 28px); padding: 15px 16px;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--navy2); box-shadow: 0 4px 0 var(--ink);
+  font-size: clamp(21px, 6.2vw, 25px); line-height: 1.08; letter-spacing: .02em; color: var(--cream); }
+.lockline svg { flex: none; width: 30px; height: 34px; }
+#lockedText { display: block; }
+.line { display: block; text-wrap: balance; }   /* a headline sentence starts its own line (setLines) */
+.unit { white-space: nowrap; }                  /* a test's number, a count of days or a date never breaks apart */
+.fine { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* buttons */
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 12px 20px;
+  border-radius: 14px; text-decoration: none; font-size: 23px; letter-spacing: .05em; transition: transform .08s, box-shadow .08s; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-gold { background: linear-gradient(#ffc94f, var(--gold)); color: #15100a; box-shadow: 0 5px 0 var(--gold-deep), 0 14px 30px rgba(244, 182, 63, .16); }
+.btn-gold:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-deep); }
+.btn-line { color: var(--cream); border: 2px solid var(--line); background: rgba(20, 29, 51, .6); font-size: 20px; min-height: 56px; }
+.btn-line:active { transform: translateY(2px); }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+/* questions */
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 2px; margin-left: -2px;
+  color: var(--steel-text); font-size: 16px; font-weight: 650; border-radius: 10px; }
+.back svg { width: 20px; height: 20px; }
+.count { font-size: 19px; letter-spacing: .05em; color: var(--steel-text); }
+.progress { display: flex; gap: 7px; margin: 6px 0 0; }
+.progress .grp { flex: 1; display: flex; gap: 3px; }
+.progress .seg { flex: 1; height: 6px; border-radius: 3px; background: #22324a; transition: background .2s; }
+.progress .seg.done { background: var(--gold); }
+.progress .seg.now { background: var(--cream); }
+.qwrap { display: flex; flex-direction: column; padding-top: clamp(18px, calc(var(--vh) * 4.5), 40px); }
+.qwrap.enter { animation: enter .22s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.area { display: flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: .05em; color: var(--cream); }
+.area::before { content: ""; width: 16px; height: 4px; border-radius: 2px; background: var(--steel); }
+.area-sub { margin-top: 5px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.qtext { margin-top: 14px; font-size: clamp(21px, 6.3vw, 27px); line-height: 1.24; font-weight: 750; letter-spacing: -.005em; outline: none; }
+.opts { margin-top: 22px; display: grid; gap: 11px; }
+.opt { display: flex; align-items: center; width: 100%; min-height: 60px; padding: 13px 18px; text-align: left;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--navy2); box-shadow: 0 3px 0 var(--ink);
+  font-size: 18px; font-weight: 650; line-height: 1.25; color: var(--cream); transition: transform .08s, background .15s, border-color .15s, color .15s; }
+@media (hover: hover) { .opt:hover { border-color: #46607f; } }
+.opt:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.opt.picked { background: var(--gold); border-color: var(--gold-hi); color: #15100a; }
+
+/* result: the part that is screenshotted */
+.fold { position: relative; min-height: calc(100vh - 30px); min-height: calc(var(--vh) * 100 - 30px); display: flex; flex-direction: column;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 16px; }
+.fold::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background: radial-gradient(56% 30% at 50% 27%, rgba(244, 182, 63, .15), rgba(244, 182, 63, 0) 72%); }
+.fold > * { position: relative; }
+.fold-body { margin: auto 0; padding-top: clamp(6px, calc(var(--vh) * 2), 26px); }
+.scorebox { text-align: center; }
+.kicker { font-size: 15px; letter-spacing: .14em; color: var(--steel-text); }
+.score { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin-top: 4px; }
+.num { display: block; flex: none; height: clamp(80px, calc(var(--vh) * 21.5), 200px); width: auto; overflow: visible; }
+.of { flex: none; white-space: nowrap; font-size: clamp(21px, 5.6vw, 28px); letter-spacing: .04em; color: var(--steel-text); padding-bottom: .42em; }
+.prev { margin-top: 4px; font-size: 19px; letter-spacing: .07em; color: var(--steel-text); }
+.prev b { font-weight: inherit; color: var(--cream); }
+.prev b.today { color: var(--gold); }
+.scale { position: relative; height: 10px; margin: clamp(18px, calc(var(--vh) * 2.9), 30px) 2px 0; border-radius: 5px; background: var(--well); }
+.scale-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--gold); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+.tick { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--cream); }
+.tick span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font-size: 13px; letter-spacing: .04em; color: var(--cream); }
+.standard { margin-top: clamp(7px, calc(var(--vh) * 1.3), 12px); font-size: 13px; line-height: 1.4; color: var(--muted); text-align: left; }
+.band { margin-top: clamp(8px, calc(var(--vh) * 1.6), 14px); font-size: 18px; line-height: 1.3; font-weight: 750; text-align: left; }
+.areas { display: grid; gap: clamp(3px, calc(var(--vh) * .8), 9px); margin-top: clamp(12px, calc(var(--vh) * 3), 34px); }
+.arow { position: relative; display: grid; grid-template-columns: 7.4em 1fr; align-items: center; gap: 10px;
+  padding: clamp(3px, calc(var(--vh) * .75), 8px) 8px; border-radius: 10px; border: 2px solid transparent; }
+.arow .lbl { font-size: 16px; letter-spacing: .04em; white-space: nowrap; color: var(--cream); }
+.cells { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.cell { height: clamp(12px, calc(var(--vh) * 2.1), 20px); border-radius: 3px; background: var(--well); box-shadow: inset 0 0 0 1px #293a55; transition: background .25s, box-shadow .25s; }
+.cell.on { background: var(--gold); box-shadow: none; }
+.arow.low { border-color: var(--cyan); background: rgba(120, 210, 255, .07); }
+.arow.low .lbl { color: var(--cyan); }
+.arow.low .cell.on { background: var(--cyan); }
+.arow .tag { position: absolute; right: 8px; top: -10px; padding: 2px 7px 1px; border-radius: 6px; background: var(--cyan); color: var(--ink);
+  font-size: 12px; letter-spacing: .08em; line-height: 1.2; }
+
+/* result: below the first screen */
+.more { padding: 8px 20px calc(30px + env(safe-area-inset-bottom)); }
+.more > section + section { margin-top: 34px; }
+.low-name { margin-top: 12px; font-size: clamp(36px, 11vw, 46px); line-height: .95; letter-spacing: .01em; color: var(--cyan); text-shadow: 0 3px 0 var(--ink); }
+.low-sub { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.cost { margin-top: 16px; padding-left: 14px; border-left: 4px solid var(--cyan); font-size: 20px; line-height: 1.32; font-weight: 750; }
+.todo { margin-top: 20px; padding: 15px 18px 18px; border-radius: 16px; border: 2px solid var(--gold); background: var(--navy2); box-shadow: 0 5px 0 var(--ink); }
+.todo-label { display: flex; align-items: center; gap: 8px; font-size: 16px; letter-spacing: .12em; color: var(--gold); }
+.todo-label svg { width: 18px; height: 18px; }
+.todo-text { margin-top: 7px; font-size: 20px; line-height: 1.32; font-weight: 750; }
+.why p { font-size: 18px; line-height: 1.5; color: var(--cream2); }
+.why .yo { color: var(--yo); font-weight: 800; }
+
+/* result: which test this was, and when the next one opens */
+.next { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; padding: 18px 16px;
+  border-radius: 16px; border: 2px solid var(--line); background: var(--navy2); box-shadow: 0 5px 0 var(--ink); }
+.next .cal { grid-column: 1; grid-row: 1; width: 50px; height: 54px; }
+.next-bold { grid-column: 2; grid-row: 1; min-width: 0; font-size: clamp(23px, 6.6vw, 27px); line-height: 1.06; letter-spacing: .015em; color: var(--cream); }
+.next-rest { grid-column: 1 / -1; margin-top: 13px; font-size: 17px; line-height: 1.45; color: var(--cream2); }
+.next.last { grid-template-columns: 1fr; }
+.next.last .cal { display: none; }
+.next.last .next-bold { grid-column: 1; }
+
+/* result: the offer, the main way out */
+.offer { position: relative; padding: 24px 18px 20px; border-radius: 18px; border: 2px solid var(--gold);
+  background: radial-gradient(120% 46% at 50% 0%, rgba(244, 182, 63, .13), rgba(244, 182, 63, 0) 72%), var(--navy2);
+  box-shadow: 0 6px 0 var(--ink), 0 18px 44px rgba(244, 182, 63, .09); }
+.offer-name { line-height: .92; color: var(--gold); font-size: clamp(42px, 13vw, 56px); letter-spacing: .004em; text-shadow: 0 4px 0 var(--ink); }
+.offer-name small { display: block; font-size: .5em; letter-spacing: .06em; color: var(--cream); margin-bottom: .1em; }
+.offer-line { margin-top: 14px; font-size: 20px; line-height: 1.32; font-weight: 750; }
+.offer-band { margin-top: 18px; padding-left: 14px; border-left: 4px solid var(--gold); font-size: 18px; line-height: 1.4; font-weight: 650; }
+.offer-how { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--cream2); }
+.offer-how p + p { margin-top: 10px; }
+.guar { margin-top: 22px; padding: 14px 14px 4px; border-radius: 14px; background: rgba(8, 11, 20, .55); box-shadow: inset 0 0 0 1px var(--line); }
+.guar-title { font-size: 16px; letter-spacing: .12em; color: var(--gold); }
+.guar-list { list-style: none; }
+.guar-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0 13px; font-size: 17px; line-height: 1.4; font-weight: 650; color: var(--cream); }
+.guar-list li + li { border-top: 1px solid var(--line); }
+.guar-list svg { flex: none; width: 26px; height: 28px; margin-top: 1px; }
+.guar-list .lead { font-weight: 800; color: var(--gold-hi); }
+.guar-list .then { display: block; margin-top: 7px; }
+.offer-price { margin-top: 20px; padding: 14px 2px; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line);
+  font-size: 17px; line-height: 1.5; color: var(--cream2); }
+.offer-price .amt { color: var(--gold); font-weight: 800; }
+.offer-start { margin-top: 20px; font-size: clamp(25px, 7.6vw, 31px); line-height: 1.02; letter-spacing: .01em; color: var(--cream); }
+#offerGo { margin-top: 16px; padding: 12px 14px; font-size: clamp(20px, 5.9vw, 23px); letter-spacing: .04em; text-align: center; }
+.offer-note { margin-top: 13px; font-size: 14px; line-height: 1.4; text-align: center; color: var(--muted); }
+
+/* result: inside the paid course, one line where the offer was */
+.inside { padding: 20px 18px; border-radius: 18px; border: 2px solid var(--gold); background: var(--navy2); box-shadow: 0 6px 0 var(--ink); }
+.inside-line { font-size: clamp(27px, 8vw, 33px); line-height: 1.02; letter-spacing: .01em; color: var(--gold); }
+
+/* result: the end */
+.end { padding-top: 28px; border-top: 2px solid var(--line); }
+.end-bold { font-size: clamp(25px, 7.4vw, 31px); line-height: 1.02; letter-spacing: .01em; color: var(--cream); }
+.end-rest { margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--cream2); }
+#community { margin-top: 20px; }
+.again-line { margin-top: 26px; font-size: 17px; line-height: 1.4; text-align: center; color: var(--cream2); }
+.restart { display: flex; align-items: center; gap: 8px; margin: 8px auto 0; min-height: 48px; padding: 0 16px;
+  color: var(--steel-text); font-size: 17px; font-weight: 700; border-radius: 10px; }
+.restart svg { width: 18px; height: 18px; }
+
+@media (max-height: 620px) {
+  .art-box { min-height: 118px; }   /* a short screen keeps the name box and «Empezar» in view; the drawing gives way */
+  .kicker { font-size: 14px; }
+  .standard { font-size: 12.5px; line-height: 1.35; }
+  .band { font-size: 17px; }
+  .fold { padding-top: calc(10px + env(safe-area-inset-top)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldV" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+      <stop offset="0" stop-color="#ffd678"/><stop offset=".55" stop-color="#f4b63f"/><stop offset="1" stop-color="#e29d27"/>
+    </linearGradient>
+    <filter id="ink" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="edge"/>
+      <feOffset in="edge" dx="3" dy="6" result="drop"/>
+      <feMerge><feMergeNode in="drop"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="clip56"><rect width="56" height="100"/></clipPath>
+    <clipPath id="clip42"><rect width="42" height="100"/></clipPath>
+    <!-- a guarantee: a gold shield with a tick -->
+    <linearGradient id="goldS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd678"/><stop offset="1" stop-color="#e29d27"/></linearGradient>
+    <symbol id="shield" viewBox="0 0 26 28">
+      <path d="M13 1.6L23.6 5.4V13C23.6 19.6 19.2 24.4 13 26.4C6.8 24.4 2.4 19.6 2.4 13V5.4Z" fill="url(#goldS)" stroke="#05070d" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.2 13.8L11.6 17.2L18.2 10.2" fill="none" stroke="#15100a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- the next test: a calendar page with 21 on it, drawn with the same digits as his number -->
+    <symbol id="cal" viewBox="0 0 50 54">
+      <rect x="2" y="6" width="46" height="46" rx="8" fill="#e9e4d6"/>
+      <path d="M10 6H40A8 8 0 0 1 48 14V19H2V14A8 8 0 0 1 10 6Z" fill="url(#goldS)"/>
+      <rect x="2" y="6" width="46" height="46" rx="8" fill="none" stroke="#05070d" stroke-width="2.4"/>
+      <path d="M2 19H48" stroke="#05070d" stroke-width="2"/>
+      <rect x="12.5" y="1.5" width="6" height="10" rx="3" fill="#0e1424" stroke="#05070d" stroke-width="1.6"/>
+      <rect x="31.5" y="1.5" width="6" height="10" rx="3" fill="#0e1424" stroke="#05070d" stroke-width="1.6"/>
+      <g transform="translate(11.6 23.4) scale(.26)">
+        <g clip-path="url(#clip56)"><path d="M9 28V22A13 13 0 0 1 22 9H34A13 13 0 0 1 47 22V36C47 44 43 49 37 55L9 91H60" fill="none" stroke="#141d33" stroke-width="18" stroke-linejoin="miter" stroke-miterlimit="10"/></g>
+        <path transform="translate(63 0)" d="M18 0H38V100H20V31L4 39V20Z" fill="#141d33"/>
+      </g>
+    </symbol>
+    <!-- the test isn't open yet: a padlock -->
+    <symbol id="lock" viewBox="0 0 30 34">
+      <path d="M8.5 15V10.5a6.5 6.5 0 0 1 13 0V15" fill="none" stroke="#05070d" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M8.5 15V10.5a6.5 6.5 0 0 1 13 0V15" fill="none" stroke="#9fb4cc" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="2.5" y="14" width="25" height="18.5" rx="4.5" fill="url(#goldS)" stroke="#05070d" stroke-width="2"/>
+      <circle cx="15" cy="21.6" r="2.7" fill="#15100a"/>
+      <path d="M15 23v4.2" stroke="#15100a" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+<section id="start" class="screen">
+  <header class="brand d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="#f4b63f" stroke-width="3.4"/><circle cx="12" cy="12" r="3.1" fill="#e9e4d6"/></svg><span>Mi Mejor Yo</span></header>
+  <div class="art-box">
+  <svg class="art" viewBox="0 0 400 236" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="-400" x2="0" y2="236">
+        <stop offset="0" stop-color="#ffd678" stop-opacity=".32"/><stop offset=".5" stop-color="#ffd678" stop-opacity=".36"/>
+        <stop offset=".72" stop-color="#f4b63f" stop-opacity=".3"/><stop offset=".9" stop-color="#f4b63f" stop-opacity=".1"/><stop offset="1" stop-color="#f4b63f" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffce6e" stop-opacity=".36"/><stop offset="1" stop-color="#ffce6e" stop-opacity="0"/></radialGradient>
+      <radialGradient id="screenGlow"><stop offset="0" stop-color="#78d2ff" stop-opacity=".62"/><stop offset="1" stop-color="#78d2ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1424" stop-opacity="0"/><stop offset="1" stop-color="#0e1424"/></linearGradient>
+      <filter id="soft" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+      <clipPath id="npcHead"><circle cx="0" cy="-113" r="14"/></clipPath>
+      <!-- one of the crowd: hunched, eyes down on the phone, face lit cyan from below -->
+      <g id="npc">
+        <path d="M-14 -58 L-13 0 H-3 L-1 -58 Z M1 -58 L3 0 H13 L14 -58 Z" fill="#1b2230" stroke="#05070d" stroke-width="2"/>
+        <path d="M-25 -92 C-25 -104 -15 -110 0 -110 C15 -110 25 -104 25 -92 L23 -56 C15 -52 -15 -52 -23 -56 Z" fill="currentColor" stroke="#05070d" stroke-width="2"/>
+        <path d="M-15 -106 C-12 -100 12 -100 15 -106" fill="none" stroke="#05070d" stroke-width="2" opacity=".7"/>
+        <path d="M-22 -92 L-26 -71 L-8 -79 M22 -92 L26 -71 L8 -79" fill="none" stroke="#05070d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-22 -92 L-26 -71 L-8 -79 M22 -92 L26 -71 L8 -79" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="-84" r="30" fill="url(#screenGlow)"/>
+        <rect x="-7" y="-86" width="14" height="9" rx="2" fill="#c9eeff" stroke="#05070d" stroke-width="1.5"/>
+        <circle cx="-8" cy="-79" r="4" fill="#5a6378" stroke="#05070d" stroke-width="1.5"/>
+        <circle cx="8" cy="-79" r="4" fill="#5a6378" stroke="#05070d" stroke-width="1.5"/>
+        <circle cx="0" cy="-113" r="14" fill="#5a6378" stroke="#05070d" stroke-width="2"/>
+        <ellipse cx="0" cy="-101" rx="13" ry="7" fill="#78d2ff" opacity=".6" clip-path="url(#npcHead)"/>
+        <path d="M-8 -109 q3 2.4 6 0 M2 -109 q3 2.4 6 0" fill="none" stroke="#05070d" stroke-width="1.7" stroke-linecap="round"/>
+      </g>
+      <!-- the one who steps out: head up, in the light -->
+      <g id="hero">
+        <path d="M-21 -76 L-19 0 H-3 L-1 -76 Z M1 -76 L3 0 H19 L21 -76 Z" fill="#878c96" stroke="#05070d" stroke-width="2.5"/>
+        <path d="M-32 -138 C-42 -120 -43 -100 -36 -84 M32 -138 C42 -120 43 -100 36 -84" fill="none" stroke="#05070d" stroke-width="19" stroke-linecap="round"/>
+        <path d="M-32 -138 C-42 -120 -43 -100 -36 -84 M32 -138 C42 -120 43 -100 36 -84" fill="none" stroke="#1b2745" stroke-width="14" stroke-linecap="round"/>
+        <path d="M-34 -140 C-34 -155 -20 -160 0 -160 C20 -160 34 -155 34 -140 L31 -72 C20 -67 -20 -67 -31 -72 Z" fill="#1b2745" stroke="#05070d" stroke-width="2.5"/>
+        <path d="M-20 -158 C-23 -146 -12 -136 0 -136 C12 -136 23 -146 20 -158" fill="#141e36" stroke="#05070d" stroke-width="2.2"/>
+        <ellipse cx="-19.5" cy="-178" rx="4.5" ry="7" fill="#e9e4d6" stroke="#05070d" stroke-width="2"/>
+        <ellipse cx="19.5" cy="-178" rx="4.5" ry="7" fill="#e9e4d6" stroke="#05070d" stroke-width="2"/>
+        <circle cx="0" cy="-182" r="20.5" fill="#e9e4d6" stroke="#05070d" stroke-width="2.5"/>
+        <path d="M-15 -196 A20.5 20.5 0 0 1 15 -196" fill="none" stroke="#ffce6e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M-30 -149 C-22 -157 22 -157 30 -149" fill="none" stroke="#f4b63f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-38 -128 C-41 -118 -42 -106 -40 -96 M38 -128 C41 -118 42 -106 40 -96" fill="none" stroke="#f4b63f" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </defs>
+    <polygon points="150,-400 250,-400 322,236 78,236" fill="url(#beam)" filter="url(#soft)"/>
+    <ellipse cx="200" cy="96" rx="122" ry="92" fill="url(#halo)"/>
+    <g opacity=".5">
+      <use href="#npc" transform="translate(30 194) scale(.6)" color="#2c3445"/>
+      <use href="#npc" transform="translate(84 190) scale(.6)" color="#2c3445"/>
+      <use href="#npc" transform="translate(138 196) scale(.6)" color="#2c3445"/>
+      <use href="#npc" transform="translate(262 196) scale(.6)" color="#2c3445"/>
+      <use href="#npc" transform="translate(316 190) scale(.6)" color="#2c3445"/>
+      <use href="#npc" transform="translate(370 194) scale(.6)" color="#2c3445"/>
+    </g>
+    <use href="#hero" transform="translate(200 250)"/>
+    <use href="#npc" transform="translate(58 272) scale(.95)" color="#3a4456"/>
+    <use href="#npc" transform="translate(126 280) scale(.95)" color="#3a4456"/>
+    <use href="#npc" transform="translate(274 280) scale(.95)" color="#3a4456"/>
+    <use href="#npc" transform="translate(342 272) scale(.95)" color="#3a4456"/>
+    <rect x="-400" y="196" width="1200" height="40" fill="url(#fade)"/>
+  </svg>
+  </div>
+  <h1 class="title d"><small id="testNo"></small>MejorYoísta</h1>
+  <p class="meta d" data-w="meta"></p>
+  <ul class="gets" id="gets"></ul>
+  <div class="namebox" id="namebox">
+    <label class="name-label" for="name" data-w="nameLabel"></label>
+    <input class="name-input" id="name" type="text" maxlength="60" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-invalid="false">
+    <p class="name-error" id="nameError" role="alert" hidden></p>
+  </div>
+  <button class="btn btn-gold d off" id="go" type="button" aria-disabled="true"><span data-w="start"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <p class="lockline d" id="locked" hidden><svg aria-hidden="true" focusable="false"><use href="#lock"/></svg><span id="lockedText"></span></p>
+  <p class="fine" id="privacy" data-w="privacy"></p>
+</section>
+
+<section id="quiz" class="screen" hidden>
+  <div class="topbar">
+    <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-w="back"></span></button>
+    <div class="count d" id="count" aria-live="polite"></div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="qwrap" id="qwrap">
+    <p class="area d" id="area"></p>
+    <p class="area-sub" id="areaSub"></p>
+    <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+    <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="fold" id="fold">
+    <header class="brand d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="#f4b63f" stroke-width="3.4"/><circle cx="12" cy="12" r="3.1" fill="#e9e4d6"/></svg><span>Mi Mejor Yo</span><span class="sep">·</span><span>Test MejorYoísta</span></header>
+    <div class="fold-body">
+      <div class="scorebox">
+        <p class="kicker d" id="scoreLabel"></p>
+        <div class="score">
+          <svg class="num" id="num" role="img" aria-labelledby="numText"><title id="numText"></title></svg>
+          <span class="of d" id="scoreOf"></span>
+        </div>
+        <p class="prev d" id="prev" hidden></p>
+        <div class="scale" aria-hidden="true"><div class="scale-fill" id="scaleFill"></div><div class="tick" style="left: 80%"><span class="d">80</span></div></div>
+        <p class="standard" id="standard"></p>
+        <p class="band" id="band"></p>
+      </div>
+      <div class="areas" id="areas"></div>
+    </div>
+  </div>
+  <div class="more">
+    <section>
+      <p class="kicker d" data-w="lowestHeading"></p>
+      <h2 class="low-name d" id="lowName"></h2>
+      <p class="low-sub" id="lowSub"></p>
+      <p class="cost" id="cost"></p>
+      <div class="todo">
+        <p class="todo-label d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-w="doThis"></span></p>
+        <p class="todo-text" id="tonight"></p>
+      </div>
+    </section>
+    <section class="why"><p id="why"></p></section>
+    <section class="next" id="next">
+      <svg class="cal" aria-hidden="true" focusable="false"><use href="#cal"/></svg>
+      <p class="next-bold d" id="nextBold"></p>
+      <p class="next-rest" id="nextRest"></p>
+    </section>
+    <section class="offer" id="offer" aria-labelledby="offerName">
+      <h2 class="offer-name d" id="offerName"></h2>
+      <p class="offer-line" id="offerLine"></p>
+      <p class="offer-band" id="offerBand"></p>
+      <div class="offer-how" id="offerHow"></div>
+      <div class="guar">
+        <h3 class="guar-title d" id="guarTitle"></h3>
+        <ul class="guar-list" id="guarList"></ul>
+      </div>
+      <p class="offer-price" id="offerPrice"></p>
+      <p class="offer-start d" id="offerStart"></p>
+      <a class="btn btn-gold d" id="offerGo" target="_blank" rel="noopener"><span id="offerButton"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="offer-note" id="offerNote"></p>
+    </section>
+    <section class="inside" id="inside" hidden><p class="inside-line d" id="insideLine"></p></section>
+    <section class="end" id="end">
+      <p class="end-bold d" id="endBold"></p>
+      <p class="end-rest" id="endRest"></p>
+      <a class="btn btn-line d" id="community" target="_blank" rel="noopener"><span data-w="community"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="again-line" id="againLine"></p>
+      <button class="restart" id="restart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-w="restart"></span></button>
+    </section>
+  </div>
+</section>
+
+</div>
+
+<script id="test-data" type="application/json">
+{
+ "name": "Test MejorYoísta",
+ "points": [
+  3,
+  2,
+  1,
+  0
+ ],
+ "areas": [
+  {
+   "key": "A",
+   "name": "El Frenómetro",
+   "sub": "lo que te jala (nopor, alcohol, hierba, videojuegos)",
+   "label": "Lo que te jala",
+   "inLine": "lo que te jala",
+   "inMessage": "El Frenómetro",
+   "cost": "Cada caída te quita la tarde, la energía del día siguiente y un poco de lo que piensas de ti.",
+   "tonight": "Esta noche tu celular duerme fuera de tu cuarto.",
+   "questions": [
+    {
+     "n": 1,
+     "text": "En las últimas 2 semanas, ¿cuántos días caíste en eso que quieres dejar?",
+     "options": [
+      "Ninguno",
+      "1 a 3",
+      "4 a 9",
+      "10 o más"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "En las últimas 2 semanas, cuando te llegaron las ganas, ¿qué pasó casi siempre?",
+     "options": [
+      "Las dejé pasar sin pelear",
+      "Aguanté a pura fuerza",
+      "Aguanté un rato y caí",
+      "Caí sin pensarlo"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "En los últimos 3 meses, ¿cuál fue tu racha más larga sin caer?",
+     "options": [
+      "Más de 30 días",
+      "De 2 semanas a 30 días",
+      "De 3 días a 2 semanas",
+      "Menos de 3 días"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "name": "Tu palabra",
+   "sub": null,
+   "label": "Tu palabra",
+   "inLine": "tu palabra",
+   "inMessage": "mi palabra",
+   "cost": "Cada promesa que no cumples le enseña a tu cabeza que tu palabra no vale.",
+   "tonight": "Escribe una sola cosa para mañana, tan pequeña que no puedas fallarla, y hazla antes del mediodía.",
+   "questions": [
+    {
+     "n": 4,
+     "text": "De lo que te propusiste hacer en las últimas 2 semanas, ¿cuánto hiciste?",
+     "options": [
+      "Todo o casi todo",
+      "Más de la mitad",
+      "Menos de la mitad",
+      "Nada, o no me propuse nada"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "En las últimas 2 semanas, ¿cuántas veces dijiste \"mañana empiezo\" o \"el lunes\"?",
+     "options": [
+      "Ninguna",
+      "1 a 3",
+      "4 a 9",
+      "Casi todos los días"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Lo más importante que tienes pendiente, ¿desde cuándo lo vienes posponiendo?",
+     "options": [
+      "No tengo nada así",
+      "Días",
+      "Semanas",
+      "Meses o años"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "name": "Tu tiempo",
+   "sub": null,
+   "label": "Tu tiempo",
+   "inLine": "tu tiempo",
+   "inMessage": "mi tiempo",
+   "cost": "A [X] horas al día, este año le vas a dar al celular más de [X × 15] días enteros.",
+   "tonight": "Pon una alarma para acostarte, no para levantarte.",
+   "questions": [
+    {
+     "n": 7,
+     "text": "Abre el tiempo de pantalla de tu celular. ¿Qué promedio diario te marca esta semana?",
+     "options": [
+      "Menos de 2 horas",
+      "De 2 a 4",
+      "De 4 a 6",
+      "Más de 6"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "En las últimas 2 semanas, ¿cuántas noches te dormiste a la hora que querías?",
+     "options": [
+      "11 o más",
+      "7 a 10",
+      "3 a 6",
+      "0 a 2"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "En las últimas 2 semanas, después del trabajo o la escuela, ¿cuántas tardes usaste en algo que te acerca a lo que quieres?",
+     "options": [
+      "10 o más",
+      "5 a 9",
+      "1 a 4",
+      "Ninguna"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "D",
+   "name": "Tu cuerpo",
+   "sub": null,
+   "label": "Tu cuerpo",
+   "inLine": "tu cuerpo",
+   "inMessage": "mi cuerpo",
+   "cost": "Con el cuerpo apagado, todo lo demás cuesta el doble.",
+   "tonight": "Diez minutos hoy: sentadillas, lagartijas, lo que sea. Diez, no una hora.",
+   "questions": [
+    {
+     "n": 10,
+     "text": "En las últimas 2 semanas, ¿cuántos días entrenaste o te moviste al menos 20 minutos?",
+     "options": [
+      "8 o más",
+      "4 a 7",
+      "1 a 3",
+      "Ninguno"
+     ]
+    },
+    {
+     "n": 11,
+     "text": "En las últimas 2 semanas, ¿cómo te levantaste la mayoría de los días?",
+     "options": [
+      "Con energía",
+      "Normal",
+      "Cansado",
+      "Arrastrándome"
+     ]
+    },
+    {
+     "n": 12,
+     "text": "En las últimas 2 semanas, ¿cuántos días comiste como sabes que deberías?",
+     "options": [
+      "11 o más",
+      "7 a 10",
+      "3 a 6",
+      "0 a 2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "E",
+   "name": "Tu confianza",
+   "sub": null,
+   "label": "Tu confianza",
+   "inLine": "tu confianza",
+   "inMessage": "mi confianza",
+   "cost": "Cada vez que te callas, te confirmas que eres el que se calla.",
+   "tonight": "Esta noche escríbele a alguien con quien llevas tiempo sin hablar. Un mensaje. Uno.",
+   "questions": [
+    {
+     "n": 13,
+     "text": "En las últimas 2 semanas, ¿cuántas veces empezaste una conversación con alguien que no conocías?",
+     "options": [
+      "5 o más",
+      "3 o 4",
+      "1 o 2",
+      "Ninguna"
+     ]
+    },
+    {
+     "n": 14,
+     "text": "Cuando tienes enfrente a una mujer que te gusta, ¿qué pasa?",
+     "options": [
+      "Hablo normal",
+      "Me pongo nervioso pero hablo",
+      "Me trabo",
+      "La evito"
+     ]
+    },
+    {
+     "n": 15,
+     "text": "En las últimas 2 semanas, ¿dejaste de hacer algo por miedo al qué dirán o al rechazo?",
+     "options": [
+      "No",
+      "Una vez",
+      "Varias veces",
+      "Casi siempre lo hago"
+     ]
+    }
+   ]
+  }
+ ],
+ "result": {
+  "scoreLine": "Tu puntuación: [N] de 100.",
+  "standard": "Un hombre que tiene las riendas de su vida anda arriba de 80. No es un número de un estudio: es nuestra vara, la que usamos adentro.",
+  "bands": [
+   {
+    "min": 80,
+    "max": 100,
+    "line": "Vas en serio. Lo tuyo ya no es empezar, es no aflojar."
+   },
+   {
+    "min": 50,
+    "max": 79,
+    "line": "Un paso adelante y otro atrás. Sabes qué hacer; todavía no es lo tuyo de todos los días."
+   },
+   {
+    "min": 0,
+    "max": 49,
+    "line": "Hoy vas contra la corriente. Así empezamos casi todos, yo incluido."
+   }
+  ],
+  "hoursQuestion": 7,
+  "hours": [
+   1,
+   3,
+   5,
+   7
+  ],
+  "why": "Eso te sirve esta semana. Pero si llevas años volviendo a lo mismo, el problema no es [su área]. Es quién crees que eres. Mientras te veas como el tipo que recae, vas a recaer, por más ganas que le eches. Eso es lo que cambia el Protocolo MejorYoísta.",
+  "before": "Antes: [X] · Hoy: [Y]",
+  "next": {
+   "first": [
+    "Este es tu Test 1. Tu Test 2 se abre en 21 días.",
+    "Un cambio en cómo te ves tarda por lo menos unos 21 días en notarse. Ese día vas a ver cuánto se movió tu número."
+   ],
+   "later": [
+    "Este es tu Test [N]. El siguiente se abre en 21 días."
+   ],
+   "last": [
+    "Este es tu Test [N]."
+   ]
+  },
+  "offer": {
+   "name": "Protocolo MejorYoísta",
+   "line": "21 días para subir tu número.",
+   "byBand": [
+    {
+     "min": 80,
+     "max": 100,
+     "line": "Con tu número, el Protocolo no es para empezar. Es para que no aflojes."
+    },
+    {
+     "min": 50,
+     "max": 79,
+     "line": "Ya sabes qué hacer. Lo que te falta es hacerlo todos los días, y para eso son estos 21 días."
+    },
+    {
+     "min": 0,
+     "max": 49,
+     "line": "Salir de aquí solo es muy difícil. En el Protocolo no vas solo: yo leo lo que me escribes."
+    }
+   ],
+   "how": [
+    "Cada día abres la página de ese día, haces lo que dice (30 a 45 minutos) y me escribes cómo te fue. Yo te leo y te respondo.",
+    "Son 4 etapas de 21 días. Al final de cada una repites el test y ves tu número."
+   ],
+   "guaranteesTitle": "Mis dos garantías",
+   "guarantees": [
+    "14 días para probarlo. Si no es para ti, te devuelvo tu dinero. Sin preguntas.",
+    "La garantía de los 21 días: haz la página de cada día y escríbeme cómo te fue. Si a los 21 días tu número no subió, te devuelvo tu dinero y sigo trabajando contigo gratis hasta que suba."
+   ],
+   "price": "Hoy cuesta $37 al mes (en dólares). Va a subir a $57. El que entra hoy se queda con su precio mientras siga adentro.",
+   "start": "Y empiezas hoy mismo. No el lunes.",
+   "button": "Entrar al Protocolo",
+   "buttonNote": "Lo desbloqueas aquí mismo, en la Hermandad."
+  },
+  "inside": {
+   "next": "La siguiente etapa empieza hoy.",
+   "last": "Terminaste las 4 etapas."
+  },
+  "endBold": "¿Tienes dudas?",
+  "endRest": "Escríbeme por mensaje aquí en la Hermandad.",
+  "again": "Vuelve en 21 días para tu Test [siguiente]."
+ },
+ "tests": {
+  "last": 5,
+  "days": 21
+ },
+ "written": {
+  "testNo": "Test [N]",
+  "meta": "15 preguntas",
+  "gets": [
+   "Tu número, de 0 a 100.",
+   "Lo que más te está frenando.",
+   "Y por dónde empezar."
+  ],
+  "nameLabel": "Tu nombre en la Hermandad",
+  "nameError": "Escribe tu nombre para empezar",
+  "start": "Empezar",
+  "privacy": "Solo Mi Mejor Yo ve tus respuestas.",
+  "locked": "Tu Test [N] se abre el [fecha].",
+  "months": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "back": "Atrás",
+  "lowestTag": "Más baja",
+  "lowestHeading": "Tu área más baja",
+  "doThis": "Haz esto",
+  "community": "Volver a la Hermandad",
+  "restart": "Hacerlo otra vez"
+ }
+}
+</script>
+<script>
+const COMMUNITY_URL = "https://www.skool.com/mimejoryo";
+// ^ Where «Volver a la Hermandad» takes him (the test lives inside the Hermandad). Change only this line.
+const PROTOCOLO_URL = "https://www.skool.com/mimejoryo/classroom";
+// ^ Where «Entrar al Protocolo» takes him: the Hermandad's Classroom, where he unlocks it. Change only this line.
+const SAVE = { action: "https://docs.google.com/forms/d/e/1FAIpQLScPX2kXqTXesu0cvGAqM15nJZr0g2jSXM3Ycxgc9RcdW9desw/formResponse", fields: {"event": "entry.721689575", "visit": "entry.622385501", "src": "entry.183693979", "score": "entry.1510615890", "lowest": "entry.1183412617", "areas": "entry.548019958", "answers": "entry.1653433088", "name": "entry.392447057", "test": "entry.1192902694", "paid": "entry.1942691647"} };
+// ^ Where each test is saved quietly: a Google Form's /formResponse address, and the entry.N name of each of its
+//   questions. `python tools/test_form.py wire` writes this line. With action empty nothing is sent.
+const STORE_KEY = "mmy-test-mejoryoista";
+// ^ The one thing kept on his phone (localStorage, best effort): his name, and for each test he finished its number,
+//   score and date, so the next test can wait its 21 days and show «Antes · Hoy». A phone that refuses it still runs
+//   the test; nothing is kept then.
+// Everything the page says is in the test-data block above (the sources' words). Which test it is comes from the link:
+// ?t= 1 to 5 (1 when missing), and ?p=1 when it is opened inside the paid course (then no offer). Only when SAVE.action
+// is set, each step is sent to the form with a random visit id made for this page load, the link's ?src= tag, the name
+// he typed, the test's number and whether it is inside the paid course, and at the end his number, lowest area, area
+// points and the option he picked for each question (save(), below).
+
+const DATA = JSON.parse(document.getElementById('test-data').textContent);
+
+// @logic-begin  (check.mjs runs this same block)
+function makeTest(DATA) {
+  const POINTS = DATA.points;                       // first option 3, then 2, 1, 0
+  const QUESTIONS = [];
+  DATA.areas.forEach((a, ai) => a.questions.forEach((q) => QUESTIONS.push(Object.assign({}, q, { area: ai }))));
+  const maxPoints = QUESTIONS.length * Math.max.apply(null, POINTS);
+
+  function areaPoints(answers) {
+    const per = DATA.areas.map(() => 0);
+    QUESTIONS.forEach((q, i) => { per[q.area] += POINTS[answers[i]]; });
+    return per;
+  }
+  function bandFor(score) {
+    const b = DATA.result.bands.find((x) => score >= x.min && score <= x.max);
+    return b ? b.line : '';
+  }
+  function offerLineFor(score) {                    // the offer's line for his band (the same bands as above)
+    const b = ((DATA.result.offer || {}).byBand || []).find((x) => score >= x.min && score <= x.max);
+    return b ? b.line : '';
+  }
+  function result(answers) {
+    const per = areaPoints(answers);
+    const points = per.reduce((s, x) => s + x, 0);
+    const score = Math.round(points * 100 / maxPoints);
+    let lowest = 0;
+    for (let i = 1; i < per.length; i++) if (per[i] < per[lowest]) lowest = i;   // a tie keeps the first, A to E
+    const full = points === maxPoints;   // 100: every area is full, so none is the lowest
+    if (full) {
+      return { score, points, areaPoints: per, lowest: -1, full, band: bandFor(score), offerLine: offerLineFor(score),
+        cost: 'Hoy nada te está frenando.',
+        tonight: 'Vuelve a hacer el Test en 21 días. Lo difícil no es llegar a 100, es quedarse ahí.',
+        why: 'Si así es de verdad tu día a día, ya haces lo que la mayoría solo promete. Adentro hay hombres que van para allá.' };
+    }
+    const area = DATA.areas[lowest];
+    let cost = area.cost;
+    if (cost.indexOf('[X]') !== -1) {
+      const x = DATA.result.hours[answers[DATA.result.hoursQuestion - 1]];
+      cost = cost.replace('[X × 15]', String(x * 15)).replace('[X] horas', x === 1 ? '1 hora' : x + ' horas');
+    }
+    return {
+      score, points, areaPoints: per, lowest, band: bandFor(score), offerLine: offerLineFor(score), cost, tonight: area.tonight,
+      why: DATA.result.why.replace('[su área]', area.inLine),
+    };
+  }
+
+  // ---- which test this is, and the 21 days between one test and the next ----
+  const LAST = DATA.tests.last, DAYS = DATA.tests.days;
+  function param(search, key) {                     // the value of ?key= in a query string ('' when it isn't there)
+    const m = new RegExp('(?:^|[?&])' + key + '=([^&#]*)').exec(String(search || ''));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); } catch (e) { return ''; }
+  }
+  function whichTest(search) {                      // ?t= 1 to 5 (anything else: 1); ?p=1 inside the paid course
+    const t = param(search, 't'), p = param(search, 'p');
+    return { n: /^[1-9]$/.test(t) && Number(t) <= LAST ? Number(t) : 1, paid: p === '1' ? 1 : 0 };
+  }
+  function opensOn(at) {                            // midnight on this phone's clock, 21 days after the day of `at`
+    const d = new Date(at);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + DAYS);
+  }
+  function lockedUntil(n, done, now) {              // Test n waits while Test n−1 was finished here less than 21 days ago
+    const prev = n > 1 && done ? done[String(n - 1)] : null;
+    if (!prev || typeof prev.at !== 'number' || !isFinite(prev.at)) return null;
+    const opens = opensOn(prev.at);
+    return now < opens.getTime() ? opens : null;
+  }
+  const dayMonth = (date) => date.getDate() + ' de ' + DATA.written.months[date.getMonth()];
+  const lockText = (n, date) => DATA.written.locked.replace('[N]', String(n)).replace('[fecha]', dayMonth(date));
+  function nextText(n) {                            // [bold part, the rest] of the block under «why»
+    const R = DATA.result.next, t = n === 1 ? R.first : n < LAST ? R.later : R.last;
+    return [t[0].replace('[N]', String(n)), (t[1] || '').replace('[N]', String(n))];
+  }
+  const againText = (n) => (n < LAST ? DATA.result.again.replace('[siguiente]', String(n + 1)) : '');
+  const insideText = (n) => (n < LAST ? DATA.result.inside.next : DATA.result.inside.last);
+  const beforeParts = (x, y) =>                     // «Antes: [X] · Hoy: [Y]» as text pieces and the two numbers
+    DATA.result.before.split(/(\[X\]|\[Y\])/).filter(Boolean).map((s) => (s === '[X]' ? { x: x } : s === '[Y]' ? { y: y } : s));
+
+  // ---- his name: what he types, without the spaces around it; 2 to 60 letters ----
+  const cleanName = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const nameOk = (s) => { const t = cleanName(s); return t.length >= 2 && t.length <= 60; };
+
+  return { QUESTIONS, maxPoints, areaPoints, bandFor, offerLineFor, result, LAST, DAYS, param, whichTest, opensOn, lockedUntil,
+    dayMonth, lockText, nextText, againText, insideText, beforeParts, cleanName, nameOk };
+}
+// @logic-end
+
+const T = makeTest(DATA);
+const W = DATA.written;
+const N = T.QUESTIONS.length;
+const PER_AREA = DATA.areas.map((a) => a.questions.length * Math.max.apply(null, DATA.points));
+const answers = new Array(N).fill(null);
+const $ = (id) => document.getElementById(id);
+const still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let view = { s: 'start' };
+let guarded = false;     // one history entry of ours on top, so the phone's back gesture steps back a question
+let locked = false;
+const WHICH = (() => { try { return T.whichTest(location.search); } catch (e) { return { n: 1, paid: 0 }; } })();
+let who = '';            // the name he typed, once he starts
+
+// ---- what this phone keeps (best effort: a phone that refuses storage still runs the test, keeping nothing) ----
+function readStore() {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}');
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  } catch (e) { return {}; }
+}
+function writeStore(change) {
+  try {
+    const v = readStore();
+    change(v);
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(v));
+  } catch (e) { /* nothing kept: the test works the same */ }
+}
+function doneTests() {                                    // {test number: {score, at}} for the tests finished here
+  const out = {}, d = readStore().tests;
+  if (d && typeof d === 'object') {
+    for (const k of Object.keys(d)) {
+      const x = d[k];
+      if (x && Number.isInteger(x.score) && x.score >= 0 && x.score <= 100 && typeof x.at === 'number' && isFinite(x.at)) out[k] = x;
+    }
+  }
+  return out;
+}
+
+const smart = (s) => s.replace(/"([^"]*)"/g, '“$1”');
+
+// A headline set in lines that read: each sentence starts a line, and a test's number, a count of days or stages, or a
+// date never breaks apart. The words and their spaces stay exactly as written (the element's text is the same string).
+function setLines(el, text) {
+  el.textContent = '';
+  (String(text).match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) || [String(text)]).forEach((sentence) => {
+    const line = document.createElement('span');
+    line.className = 'line';
+    sentence.split(/(Test \d+|\d+ d[ií]as|\d+ etapas|\d+ de [a-záéíóúñ]+)/).forEach((part, k) => {
+      if (!part) return;
+      if (k % 2) { const u = document.createElement('span'); u.className = 'unit'; u.textContent = part; line.appendChild(u); }
+      else line.appendChild(document.createTextNode(part));
+    });
+    el.appendChild(line);
+  });
+}
+
+// ---- the drawn digits of his number (no font is loaded, so it looks the same on every phone) ----
+const GLYPHS = {
+  '0': { w: 56, d: 'M9 22A13 13 0 0 1 22 9H34A13 13 0 0 1 47 22V78A13 13 0 0 1 34 91H22A13 13 0 0 1 9 78Z' },
+  '1': { w: 42, fill: true, d: 'M18 0H38V100H20V31L4 39V20Z' },
+  '2': { w: 56, d: 'M9 28V22A13 13 0 0 1 22 9H34A13 13 0 0 1 47 22V36C47 44 43 49 37 55L9 91H60' },
+  '3': { w: 56, d: 'M9 28V22A13 13 0 0 1 22 9H34A13 13 0 0 1 47 22V37A13 13 0 0 1 34 50H19M34 50A13 13 0 0 1 47 63V78A13 13 0 0 1 34 91H22A13 13 0 0 1 9 78V72' },
+  '4': { w: 56, fill: true, d: 'M25 0H47V57H56V75H47V100H29V75H0V57ZM29 22V57H13Z' },
+  '5': { w: 56, d: 'M60 9H9V50H34A13 13 0 0 1 47 63V78A13 13 0 0 1 34 91H22A13 13 0 0 1 9 78V72' },
+  '6': { w: 56, d: 'M47 28V22A13 13 0 0 0 34 9H22A13 13 0 0 0 9 22V78A13 13 0 0 0 22 91H34A13 13 0 0 0 47 78V63A13 13 0 0 0 34 50H9' },
+  '7': { w: 56, d: 'M-4 9H47L21 110' },
+  '8': { w: 56, d: 'M23 50H33A12 12 0 0 0 45 38V21A12 12 0 0 0 33 9H23A12 12 0 0 0 11 21V38A12 12 0 0 0 23 50ZM22 50H34A13 13 0 0 1 47 63V78A13 13 0 0 1 34 91H22A13 13 0 0 1 9 78V63A13 13 0 0 1 22 50Z' },
+  '9': { w: 56, d: 'M9 72V78A13 13 0 0 0 22 91H34A13 13 0 0 0 47 78V22A13 13 0 0 0 34 9H22A13 13 0 0 0 9 22V37A13 13 0 0 0 22 50H47' },
+};
+const TRACK = 7;
+const widthOf = (s) => [...s].reduce((w, ch) => w + GLYPHS[ch].w + TRACK, -TRACK);
+function drawNumber(svg, value, finalValue) {
+  const s = String(value), full = widthOf(String(finalValue));
+  let x = full - widthOf(s);                               // right-aligned inside the final width, so nothing jumps
+  let body = '';
+  for (const ch of s) {
+    const g = GLYPHS[ch];
+    const paint = g.fill ? 'fill="url(#goldV)" fill-rule="evenodd"'
+      : 'fill="none" stroke="url(#goldV)" stroke-width="18" stroke-linejoin="miter" stroke-miterlimit="10"';
+    body += '<g transform="translate(' + x + ' 0)" clip-path="url(#clip' + g.w + ')"><path d="' + g.d + '" ' + paint + '/></g>';
+    x += g.w + TRACK;
+  }
+  svg.setAttribute('viewBox', '-6 -6 ' + (full + 18) + ' 118');
+  const title = svg.querySelector('title');
+  svg.innerHTML = '<g filter="url(#ink)">' + body + '</g>';
+  if (title) svg.insertBefore(title, svg.firstChild);
+}
+
+// ---- screens ----
+function show(id) {
+  for (const s of ['start', 'quiz', 'result']) $(s).hidden = s !== id;
+  window.scrollTo(0, 0);
+}
+function guard() {
+  if (guarded) return;
+  try { history.pushState({ mmyTest: 1 }, ''); guarded = true; } catch (e) { /* opened somewhere without history: the on-page back still works */ }
+}
+function stepBack() {
+  if (view.s === 'result') showQuestion(N - 1);
+  else if (view.s === 'q') { if (view.i > 0) showQuestion(view.i - 1); else showStart(); }
+}
+window.addEventListener('popstate', () => {
+  guarded = false;
+  if (view.s === 'start') return;
+  stepBack();
+  if (view.s !== 'start') guard();
+});
+
+function showStart() {
+  view = { s: 'start' };
+  show('start');
+}
+
+function buildProgress() {
+  const box = $('progress');
+  box.textContent = '';
+  DATA.areas.forEach((a) => {
+    const g = document.createElement('div');
+    g.className = 'grp';
+    a.questions.forEach(() => { const s = document.createElement('span'); s.className = 'seg'; g.appendChild(s); });
+    box.appendChild(g);
+  });
+}
+
+function showQuestion(i) {
+  view = { s: 'q', i };
+  const q = T.QUESTIONS[i], area = DATA.areas[q.area];
+  $('count').textContent = (i + 1) + '/' + N;
+  $('progress').querySelectorAll('.seg').forEach((seg, k) => { seg.className = 'seg' + (k < i ? ' done' : k === i ? ' now' : ''); });
+  $('area').textContent = area.name;
+  $('areaSub').textContent = area.sub || '';
+  $('areaSub').hidden = !area.sub;
+  $('qtext').textContent = smart(q.text);
+  const box = $('opts');
+  box.textContent = '';
+  q.options.forEach((label, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (answers[i] === k ? ' picked' : '');
+    b.setAttribute('aria-pressed', answers[i] === k ? 'true' : 'false');
+    b.textContent = smart(label);
+    b.addEventListener('click', () => choose(i, k, b));
+    box.appendChild(b);
+  });
+  const wrap = $('qwrap');
+  wrap.classList.remove('enter');
+  void wrap.offsetWidth;
+  wrap.classList.add('enter');
+  show('quiz');
+  $('qtext').focus({ preventScroll: true });
+}
+
+function choose(i, k, btn) {
+  if (locked) return;
+  locked = true;
+  answers[i] = k;
+  $('opts').querySelectorAll('.opt').forEach((b) => { b.classList.remove('picked'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('picked');
+  btn.setAttribute('aria-pressed', 'true');
+  setTimeout(() => {
+    locked = false;
+    if (view.s !== 'q' || view.i !== i) return;
+    if (i < N - 1) showQuestion(i + 1); else showResult();
+  }, still ? 60 : 230);
+}
+
+function showResult() {
+  view = { s: 'result' };
+  const R = T.result(answers);
+  const [before, after] = DATA.result.scoreLine.split('[N]');
+  $('scoreLabel').textContent = before.replace(/[:\s]+$/, '');
+  $('scoreOf').textContent = after.replace(/^\s+|[.\s]+$/g, '');
+  $('numText').textContent = before + R.score + after;
+  $('standard').textContent = DATA.result.standard;
+  $('band').textContent = R.band;
+
+  const rows = $('areas');
+  rows.textContent = '';
+  DATA.areas.forEach((a, ai) => {
+    const row = document.createElement('div');
+    row.className = 'arow' + (ai === R.lowest ? ' low' : '');
+    row.setAttribute('role', 'img');
+    row.setAttribute('aria-label', a.name + ': ' + R.areaPoints[ai] + ' de ' + PER_AREA[ai]);
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl d';
+    lbl.textContent = a.name;
+    const cells = document.createElement('span');
+    cells.className = 'cells';
+    for (let c = 0; c < PER_AREA[ai]; c++) {
+      const cell = document.createElement('i');
+      cell.className = 'cell';
+      cell.dataset.on = c < R.areaPoints[ai] ? '1' : '';
+      cell.style.transitionDelay = still ? '0s' : (0.25 + ai * 0.09 + c * 0.035).toFixed(3) + 's';
+      cells.appendChild(cell);
+    }
+    row.append(lbl, cells);
+    if (ai === R.lowest) {
+      const tag = document.createElement('span');
+      tag.className = 'tag d';
+      tag.textContent = W.lowestTag;
+      row.appendChild(tag);
+    }
+    rows.appendChild(row);
+  });
+
+  const low = R.full ? { name: 'Ninguna', label: 'Ninguna' } : DATA.areas[R.lowest];
+  $('lowName').textContent = low.name;
+  $('lowSub').textContent = low.label !== low.name ? low.label : '';
+  $('lowSub').hidden = low.label === low.name;
+  $('cost').textContent = smart(R.cost);
+  $('tonight').textContent = smart(R.tonight);
+  const why = $('why');
+  why.textContent = '';
+  smart(R.why).split('“Yo”').forEach((part, k) => {
+    if (k) { const y = document.createElement('span'); y.className = 'yo'; y.textContent = '“Yo”'; why.appendChild(y); }
+    why.appendChild(document.createTextNode(part));
+  });
+
+  // his earlier test on this phone, if it is known: «Antes: X · Hoy: Y» under his number
+  const earlier = WHICH.n > 1 ? doneTests()[String(WHICH.n - 1)] : null;
+  const prev = $('prev');
+  prev.textContent = '';
+  if (earlier) {
+    T.beforeParts(earlier.score, R.score).forEach((p) => {
+      if (typeof p === 'string') { prev.appendChild(document.createTextNode(p)); return; }
+      const b = document.createElement('b');
+      if ('y' in p) b.className = 'today';
+      b.textContent = String('x' in p ? p.x : p.y);
+      prev.appendChild(b);
+    });
+  }
+  prev.hidden = !earlier;
+
+  const [nextBold, nextRest] = T.nextText(WHICH.n);
+  setLines($('nextBold'), nextBold);
+  $('nextRest').textContent = nextRest;
+  $('nextRest').hidden = !nextRest;
+  $('next').classList.toggle('last', WHICH.n >= T.LAST);  // the last test: no next one, so no 21-day calendar
+  $('offer').hidden = !!WHICH.paid;                       // inside the paid course: no offer, one line in its place
+  $('inside').hidden = !WHICH.paid;
+  setLines($('insideLine'), T.insideText(WHICH.n));
+  if (!WHICH.paid) fillOffer(R);
+  $('endBold').textContent = DATA.result.endBold;
+  $('endRest').textContent = DATA.result.endRest;
+  $('againLine').textContent = T.againText(WHICH.n);
+  $('againLine').hidden = !T.againText(WHICH.n);
+
+  $('scaleFill').style.transition = 'none';
+  $('scaleFill').style.width = '0%';
+  show('result');
+  drawNumber($('num'), R.score, R.score);
+  fitFold();
+  void $('scaleFill').offsetWidth;
+  $('scaleFill').style.transition = '';
+  requestAnimationFrame(() => {
+    $('scaleFill').style.width = R.score + '%';
+    rows.querySelectorAll('.cell').forEach((c) => { if (c.dataset.on) c.classList.add('on'); });
+  });
+  countUp(R.score);
+  save('finish', { score: R.score, lowest: R.full ? '' : DATA.areas[R.lowest].key, areas: R.areaPoints.join('-'),
+    answers: answers.join('') });
+  writeStore((v) => {                                     // this test, finished: its number, score and date
+    if (!v.tests || typeof v.tests !== 'object' || Array.isArray(v.tests)) v.tests = {};
+    v.tests[String(WHICH.n)] = { score: R.score, at: Date.now() };
+  });
+}
+
+// ---- the offer: the Protocolo, the main way out (every word from result.offer) ----
+function fillOffer(R) {
+  const O = DATA.result.offer;
+  const name = $('offerName'), cut = O.name.indexOf(' ');
+  name.textContent = '';
+  if (cut > 0) {                                           // «Protocolo» small above «MejorYoísta», like the Test's title
+    const small = document.createElement('small');
+    small.textContent = O.name.slice(0, cut);
+    name.append(small, O.name.slice(cut));
+  } else name.textContent = O.name;
+  $('offerLine').textContent = smart(O.line);
+  $('offerBand').textContent = smart(R.offerLine);
+  $('offerBand').hidden = !R.offerLine;
+  const how = $('offerHow');
+  how.textContent = '';
+  [].concat(O.how).forEach((line) => { const p = document.createElement('p'); p.textContent = smart(line); how.appendChild(p); });
+  $('guarTitle').textContent = O.guaranteesTitle;
+  const list = $('guarList');
+  list.textContent = '';
+  O.guarantees.forEach((g) => {
+    // Each reads in two steps: its name in bold (up to «:» when it has one, else its first sentence), then the rest;
+    // a long one's last sentence (what he gets) starts its own line. The words and their spaces stay as written.
+    const li = document.createElement('li');
+    li.innerHTML = '<svg aria-hidden="true" focusable="false"><use href="#shield"/></svg>';
+    const text = document.createElement('span');
+    const s = smart(g), colon = s.indexOf(': '), dot = s.indexOf('. ');
+    const cut = colon > 0 && (dot < 0 || colon < dot) ? colon + 1 : dot > 0 ? dot + 1 : 0;
+    const lead = document.createElement('b');
+    lead.className = 'lead';
+    lead.textContent = s.slice(0, cut);
+    let rest = s.slice(cut);
+    const last = rest.lastIndexOf('. ');
+    if (cut && rest.length > 120 && last > 0) {
+      text.append(lead, rest.slice(0, last + 2));
+      const then = document.createElement('span');
+      then.className = 'then';
+      then.textContent = rest.slice(last + 2);
+      text.appendChild(then);
+    } else if (cut) text.append(lead, rest);
+    else text.textContent = s;
+    li.appendChild(text);
+    list.appendChild(li);
+  });
+  const price = $('offerPrice'), amt = /\$\d+/.exec(O.price);   // today's price stands out; the words stay as written
+  price.textContent = '';
+  if (amt) {
+    const b = document.createElement('b');
+    b.className = 'amt';
+    b.textContent = amt[0];
+    price.append(O.price.slice(0, amt.index), b, O.price.slice(amt.index + amt[0].length));
+  } else price.textContent = O.price;
+  $('offerStart').textContent = O.start;
+  $('offerButton').textContent = O.button;
+  $('offerNote').textContent = O.buttonNote;
+}
+
+// The number and the five bars must fit the first screen (it is screenshotted). The sizes above follow the screen
+// height; if a screen is still too short, only the number is made smaller, down to a floor.
+function fitFold() {
+  const svg = $('num');
+  svg.style.height = '';
+  let h = svg.getBoundingClientRect().height;
+  const row = svg.parentNode;
+  const over = () => $('areas').getBoundingClientRect().bottom + window.scrollY > window.innerHeight - 8
+    || row.scrollWidth > row.clientWidth + 1;               // 100 is wider: keep «de 100» beside it
+  while (over() && h > 64) { h -= 6; svg.style.height = h + 'px'; }
+}
+let lastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastWidth) return;        // the phone's bars sliding in and out change only the height
+  lastWidth = window.innerWidth;
+  if (view.s === 'result') fitFold();
+});
+
+function countUp(n) {
+  const svg = $('num');
+  if (still || n === 0) { drawNumber(svg, n, n); return; }
+  const t0 = performance.now(), dur = 950;
+  let last = -1;
+  const step = (t) => {
+    const p = Math.max(0, Math.min(1, (t - t0) / dur));    // a frame's time can be a little before t0
+    const v = Math.max(0, Math.min(n, Math.round(n * (1 - Math.pow(1 - p, 3)))));
+    if (v !== last) { drawNumber(svg, v, n); last = v; }
+    if (p < 1 && view.s === 'result') requestAnimationFrame(step);
+    else if (last !== n) drawNumber(svg, n, n);
+  };
+  drawNumber(svg, 0, n);
+  requestAnimationFrame(step);
+}
+
+// ---- quiet saving: one row per step in the Google Form named in SAVE ----
+const SRC = (() => {                                      // the link's ?src= tag: letters, digits and dashes, 24 at most
+  try { return (new URLSearchParams(location.search).get('src') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24); }
+  catch (e) { return ''; }
+})();
+function newVisit() {                                     // made in memory for this page load, never kept
+  try {
+    const b = new Uint8Array(8);
+    crypto.getRandomValues(b);
+    return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { return (Math.random().toString(16).slice(2) + '0000000000000000').slice(0, 16); }
+}
+let visit = newVisit();
+let saved = new Set();                                    // each step at most once per visit
+function save(event, extra) {
+  try {
+    if (!SAVE.action || saved.has(event)) return;
+    saved.add(event);
+    const body = new URLSearchParams();
+    const put = (key, value) => {
+      const name = SAVE.fields[key];
+      if (name && value !== undefined && value !== null && value !== '') body.append(name, String(value));
+    };
+    put('event', event);
+    put('visit', visit);
+    put('src', SRC);
+    put('name', who);
+    put('test', WHICH.n);
+    put('paid', WHICH.paid);
+    for (const key of ['score', 'lowest', 'areas', 'answers']) put(key, (extra || {})[key]);
+    let sent = false;
+    try {
+      if (typeof fetch === 'function') {
+        fetch(SAVE.action, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {});
+        sent = true;
+      }
+    } catch (e) { /* this browser refused it: the beacon below */ }
+    if (!sent && navigator.sendBeacon) navigator.sendBeacon(SAVE.action, body);
+  } catch (e) { /* saving never gets in his way */ }
+}
+
+// ---- start ----
+document.querySelectorAll('[data-w]').forEach((el) => { el.textContent = W[el.dataset.w]; });
+W.gets.forEach((line) => { const li = document.createElement('li'); li.textContent = line; $('gets').appendChild(li); });
+$('testNo').textContent = W.testNo.replace('[N]', String(WHICH.n));
+$('community').href = COMMUNITY_URL;
+$('offerGo').href = PROTOCOLO_URL;
+buildProgress();
+
+// Test N waits while this phone finished Test N−1 less than 21 days ago: the day it opens, in place of the button
+const OPENS = T.lockedUntil(WHICH.n, doneTests(), Date.now());
+if (OPENS) {
+  setLines($('lockedText'), T.lockText(WHICH.n, OPENS));
+  $('locked').hidden = false;
+  for (const id of ['namebox', 'go', 'privacy']) $(id).hidden = true;
+}
+
+// his name in the Hermandad: required (2 to 60 letters), remembered on this phone for next time
+const nameBox = $('name');
+nameBox.value = (() => { const s = readStore().name; return typeof s === 'string' ? T.cleanName(s).slice(0, 60) : ''; })();
+function nameState() {
+  const ok = T.nameOk(nameBox.value);
+  $('go').classList.toggle('off', !ok);
+  $('go').setAttribute('aria-disabled', ok ? 'false' : 'true');
+  if (ok) {
+    $('nameError').hidden = true;
+    nameBox.setAttribute('aria-invalid', 'false');
+    nameBox.removeAttribute('aria-describedby');
+  }
+  return ok;
+}
+function begin() {
+  if (OPENS || view.s !== 'start') return;
+  if (!nameState()) {
+    $('nameError').textContent = W.nameError;
+    $('nameError').hidden = false;
+    nameBox.setAttribute('aria-invalid', 'true');
+    nameBox.setAttribute('aria-describedby', 'nameError');
+    nameBox.focus();
+    return;
+  }
+  who = T.cleanName(nameBox.value);
+  writeStore((v) => { v.name = who; });
+  nameBox.blur();
+  save('start');
+  guard();
+  showQuestion(0);
+}
+nameState();
+nameBox.addEventListener('input', nameState);
+nameBox.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); begin(); } });
+$('go').addEventListener('click', begin);
+$('back').addEventListener('click', stepBack);
+$('restart').addEventListener('click', () => {
+  answers.fill(null);
+  visit = newVisit();                                     // a new take is a new visit
+  saved = new Set();
+  save('start');
+  guard();
+  showQuestion(0);
+});
+$('offerGo').addEventListener('click', () => save('offer'));
+$('community').addEventListener('click', () => save('community'));
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (view.s === 'q') {
+    const k = '1234'.indexOf(e.key);
+    if (k !== -1) { const b = $('opts').children[k]; if (b) b.click(); }
+    else if (e.key === 'Backspace' || e.key === 'ArrowLeft') { e.preventDefault(); stepBack(); }
+  }
+});
+showStart();
+</script>
+</body>
+</html>
