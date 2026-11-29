@@ -135,7 +135,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .scale-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: var(--gold); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
 .tick { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--cream); }
 .tick span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font-size: 13px; letter-spacing: .04em; color: var(--cream); }
-.standard { margin-top: clamp(7px, calc(var(--vh) * 1.3), 12px); font-size: 13px; line-height: 1.4; color: var(--muted); text-align: left; }
+.standard { margin-top: clamp(7px, calc(var(--vh) * 1.3), 12px); font-size: 13px; line-height: 1.4; color: var(--cream2); text-align: left; }
 .band { margin-top: clamp(8px, calc(var(--vh) * 1.6), 14px); font-size: 18px; line-height: 1.3; font-weight: 750; text-align: left; }
 .areas { display: grid; gap: clamp(3px, calc(var(--vh) * .8), 9px); margin-top: clamp(12px, calc(var(--vh) * 3), 34px); }
 .arow { position: relative; display: grid; grid-template-columns: 7.4em 1fr; align-items: center; gap: 10px;
@@ -680,7 +680,8 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
  ],
  "result": {
   "scoreLine": "Tu puntuación: [N] de 100.",
-  "standard": "Un hombre que tiene las riendas de su vida anda arriba de 80. No es un número de un estudio: es nuestra vara, la que usamos adentro.",
+  "standard": "Un hombre que tiene las riendas de su vida anda arriba de 80.",
+  "gap": "A ti te faltan [N] puntos.",
   "bands": [
    {
     "min": 80,
@@ -695,7 +696,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
    {
     "min": 0,
     "max": 49,
-    "line": "Hoy vas contra la corriente. Así empezamos casi todos, yo incluido."
+    "line": "Hoy no mandas tú. Te propones cosas, no las haces, y cada vez te crees menos."
    }
   ],
   "hoursQuestion": 7,
@@ -748,7 +749,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
    "guaranteesTitle": "Mis dos garantías",
    "guarantees": [
     "14 días para probarlo. Si no es para ti, te devuelvo tu dinero. Sin preguntas.",
-    "La garantía de los 21 días: haz la página de cada día y escríbeme cómo te fue. Si a los 21 días tu número no subió, te devuelvo tu dinero y sigo trabajando contigo gratis hasta que suba."
+    "La garantía de los 21 días: haz la página de cada día y escríbeme cómo te fue. Si en 21 días tu número no sube 10 puntos o más, sigo trabajando contigo gratis hasta que suba."
    ],
    "price": "Hoy cuesta $37 al mes (en dólares). Va a subir a $57. El que entra hoy se queda con su precio mientras siga adentro.",
    "start": "Y empiezas hoy mismo. No el lunes.",
@@ -1149,7 +1150,8 @@ function showResult() {
   $('scoreLabel').textContent = before.replace(/[:\s]+$/, '');
   $('scoreOf').textContent = after.replace(/^\s+|[.\s]+$/g, '');
   $('numText').textContent = before + R.score + after;
-  $('standard').textContent = DATA.result.standard;
+  $('standard').textContent = DATA.result.standard +            // the line he is measured against, and his own gap to it
+    (R.score < 80 && DATA.result.gap ? ' ' + DATA.result.gap.replace('[N]', String(80 - R.score)) : '');
   $('band').textContent = R.band;
 
   const rows = $('areas');
