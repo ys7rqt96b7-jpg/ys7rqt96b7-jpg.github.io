@@ -181,6 +181,28 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .offer-name small { display: block; font-size: .5em; letter-spacing: .06em; color: var(--cream); margin-bottom: .1em; }
 .offer-line { margin-top: 14px; font-size: 20px; line-height: 1.32; font-weight: 750; }
 .offer-band { margin-top: 18px; padding-left: 14px; border-left: 4px solid var(--gold); font-size: 18px; line-height: 1.4; font-weight: 650; }
+.plan { margin-top: 24px; }
+.plan-title { font-size: clamp(24px, 7.2vw, 29px); line-height: 1; letter-spacing: .01em; color: var(--cream); }
+.plan-track { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.plan-end { flex: none; display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+.plan-end small { font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.plan-end b { font-size: 30px; line-height: 1; color: var(--cream); text-shadow: 0 3px 0 var(--ink); }
+.plan-end.goal b { color: var(--gold); }
+.plan-rail { flex: 1; display: flex; justify-content: space-around; align-items: center; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--steel), var(--gold)); }
+.plan-rail i { width: 14px; height: 14px; border-radius: 50%; background: var(--navy); border: 3px solid var(--gold); }
+.plan-aim { margin-top: 16px; padding-left: 14px; border-left: 4px solid var(--cyan); font-size: 18px; line-height: 1.4; font-weight: 650; }
+.plan-stages { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
+.plan-stage { padding: 14px 14px 13px; border-radius: 14px; border: 2px solid var(--line); background: rgba(8, 11, 20, .55); }
+.plan-stage.first { border-color: var(--gold); }
+.plan-kicker { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; letter-spacing: .1em; color: var(--steel-text); }
+.plan-stage.first .plan-kicker { color: var(--gold); }
+.plan-name { margin-top: 6px; font-size: clamp(25px, 7.6vw, 30px); line-height: 1; letter-spacing: .01em; color: var(--cream); }
+.plan-does { list-style: none; margin-top: 10px; }
+.plan-does li { position: relative; padding: 5px 0 5px 20px; font-size: 17px; line-height: 1.4; color: var(--cream2); }
+.plan-does li::before { content: ""; position: absolute; left: 1px; top: .78em; width: 11px; height: 4px; border-radius: 2px; background: var(--gold); }
+.plan-test { display: inline-block; margin-top: 10px; padding: 4px 10px 3px; border-radius: 8px; background: var(--well); font-size: 14px; letter-spacing: .1em; color: var(--cyan); }
+.plan-after { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--cream2); }
 .offer-how { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--cream2); }
 .offer-how p + p { margin-top: 10px; }
 .guar { margin-top: 22px; padding: 14px 14px 4px; border-radius: 14px; background: rgba(8, 11, 20, .55); box-shadow: inset 0 0 0 1px var(--line); }
@@ -397,6 +419,13 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
       <h2 class="offer-name d" id="offerName"></h2>
       <p class="offer-line" id="offerLine"></p>
       <p class="offer-band" id="offerBand"></p>
+      <div class="plan" id="plan">
+        <h3 class="plan-title d" id="planTitle"></h3>
+        <div class="plan-track" aria-hidden="true"><span class="plan-end"><small id="planFrom"></small><b class="d" id="planNow"></b></span><span class="plan-rail"><i></i><i></i><i></i><i></i></span><span class="plan-end goal"><small id="planTo"></small><b class="d" id="planGoal"></b></span></div>
+        <p class="plan-aim" id="planAim"></p>
+        <ol class="plan-stages" id="planStages"></ol>
+        <p class="plan-after" id="planAfter"></p>
+      </div>
       <div class="offer-how" id="offerHow"></div>
       <div class="guar">
         <h3 class="guar-title d" id="guarTitle"></h3>
@@ -694,11 +723,6 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
    },
    "byBand": [
     {
-     "min": 80,
-     "max": 100,
-     "line": "Con tu número, el Protocolo no es para empezar. Es para que no aflojes."
-    },
-    {
      "min": 50,
      "max": 79,
      "line": "Ya sabes qué hacer. Lo que te falta es hacerlo todos los días, y para eso son estos 21 días."
@@ -722,6 +746,61 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
    "start": "Y empiezas hoy mismo. No el lunes.",
    "button": "Entrar al Protocolo",
    "buttonNote": "Lo desbloqueas aquí mismo, en la Hermandad."
+  },
+  "plan": {
+   "title": "Tu plan: 4 etapas de 21 días",
+   "from": "Hoy",
+   "to": "Meta",
+   "toValue": "80+",
+   "aim": "Empezamos por [su área]. Tus metas de la Etapa 1 salen de ahí.",
+   "stageWord": "Etapa",
+   "stages": [
+    {
+     "days": "Días 1 a 21",
+     "name": "Vuelves a cumplirte",
+     "does": [
+      "Aprendes el Cine de tu Mente: ensayas en tu cabeza lo que vas a hacer, y luego lo haces.",
+      "Te pones una meta cada día y la cumples. Empiezas con metas chiquitas, a propósito.",
+      "Cambias un mal hábito por uno nuevo, sin fuerza de voluntad."
+     ],
+     "test": "Día 21 · Test 2"
+    },
+    {
+     "days": "Días 22 a 42",
+     "name": "Dejas de sabotearte",
+     "does": [
+      "Aprendes a usar tus errores en vez de castigarte por ellos.",
+      "Reconoces las señales de que te estás saboteando y sabes qué hacer en ese momento.",
+      "Callas al crítico de tu cabeza y escribes tu Plan de Vida a 5 años."
+     ],
+     "test": "Día 42 · Test 3"
+    },
+    {
+     "days": "Días 43 a 63",
+     "name": "Lo difícil te sale fácil",
+     "does": [
+      "Eliges en qué quieres ser de los mejores y armas tu Plan Maestro.",
+      "Construyes una confianza que no depende de dónde estés ni de quién tengas enfrente. Y dejas de compararte.",
+      "Sueltas la preocupación, el miedo y el enojo que te frenan."
+     ],
+     "test": "Día 63 · Test 4"
+    },
+    {
+     "days": "Días 64 a 84",
+     "name": "Te quedas arriba",
+     "does": [
+      "Pones tu mente a trabajar para tus metas, en automático.",
+      "Dejas de vivir a merced de lo que pasa afuera.",
+      "Actúas como tu Mejor Yo sin tener que pensarlo."
+     ],
+     "test": "Día 84 · Test 5"
+    }
+   ],
+   "after": "La gente que te conoce lo va a notar antes de que se lo cuentes."
+  },
+  "notFor": {
+   "min": 80,
+   "line": "El Protocolo no es para ti: es para el que anda abajo de 80. Lo tuyo es no aflojar. Vuelve en 21 días y mira si tu número se sostiene."
   },
   "inside": {
    "next": "La siguiente etapa empieza hoy.",
@@ -807,9 +886,13 @@ function makeTest(DATA) {
     const b = DATA.result.bands.find((x) => score >= x.min && score <= x.max);
     return b ? b.line : '';
   }
-  function offerLineFor(score) {                    // the offer's line for his band (the same bands as above)
+  function offerLineFor(score) {
     const b = ((DATA.result.offer || {}).byBand || []).find((x) => score >= x.min && score <= x.max);
     return b ? b.line : '';
+  }
+  function notForLineFor(score) {
+    const { min, line } = DATA.result.notFor;
+    return score >= min ? line : '';
   }
   function result(answers) {
     const per = areaPoints(answers);
@@ -872,7 +955,7 @@ function makeTest(DATA) {
   const cleanName = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
   const nameOk = (s) => { const t = cleanName(s); return t.length >= 2 && t.length <= 60; };
 
-  return { QUESTIONS, maxPoints, areaPoints, bandFor, offerLineFor, result, LAST, DAYS, param, whichTest, opensOn, lockedUntil,
+  return { QUESTIONS, maxPoints, areaPoints, bandFor, offerLineFor, notForLineFor, result, LAST, DAYS, param, whichTest, opensOn, lockedUntil,
     dayMonth, lockText, nextText, againText, insideText, beforeParts, cleanName, nameOk };
 }
 // @logic-end
@@ -1115,10 +1198,12 @@ function showResult() {
   $('nextRest').textContent = nextRest;
   $('nextRest').hidden = !nextRest;
   $('next').classList.toggle('last', WHICH.n >= T.LAST);  // the last test: no next one, so no 21-day calendar
-  $('offer').hidden = !!WHICH.paid;                       // inside the paid course: no offer, one line in its place
-  $('inside').hidden = !WHICH.paid;
-  setLines($('insideLine'), T.insideText(WHICH.n));
-  if (!WHICH.paid) fillOffer(R);
+  const insideLine = WHICH.paid ? T.insideText(WHICH.n) : T.notForLineFor(R.score);
+  const showOffer = !WHICH.paid && !insideLine;
+  $('offer').hidden = !showOffer;
+  $('inside').hidden = showOffer;
+  setLines($('insideLine'), insideLine);
+  if (showOffer) fillOffer(R);
   $('endBold').textContent = DATA.result.endBold;
   $('endRest').textContent = DATA.result.endRest;
   $('againLine').textContent = T.againText(WHICH.n);
@@ -1144,6 +1229,44 @@ function showResult() {
   });
 }
 
+// ---- the plan: from his number today to the goal, four stages of 21 days (every word from result.plan) ----
+function fillPlan(R) {
+  const P = DATA.result.plan, low = R && R.lowest >= 0 ? DATA.areas[R.lowest] : null;
+  $('plan').hidden = !P;
+  if (!P) return;
+  $('planTitle').textContent = P.title;
+  $('planFrom').textContent = P.from;
+  $('planNow').textContent = String(R.score);
+  $('planTo').textContent = P.to;
+  $('planGoal').textContent = P.toValue;
+  $('planAim').textContent = low ? smart(P.aim.replace('[su área]', low.inLine)) : '';
+  $('planAim').hidden = !low;
+  const list = $('planStages');
+  list.textContent = '';
+  P.stages.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.className = 'plan-stage' + (i === 0 ? ' first' : '');
+    const kicker = document.createElement('p');
+    kicker.className = 'plan-kicker d';
+    const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = P.stageWord + ' ' + (i + 1);
+    b.textContent = s.days;
+    kicker.append(a, b);
+    const name = document.createElement('h4');
+    name.className = 'plan-name d';
+    name.textContent = s.name;
+    const does = document.createElement('ul');
+    does.className = 'plan-does';
+    s.does.forEach((line) => { const d = document.createElement('li'); d.textContent = smart(line); does.appendChild(d); });
+    const test = document.createElement('span');
+    test.className = 'plan-test d';
+    test.textContent = s.test;
+    li.append(kicker, name, does, test);
+    list.appendChild(li);
+  });
+  $('planAfter').textContent = smart(P.after);
+}
+
 // ---- the offer: the Protocolo, the main way out (every word from result.offer) ----
 function fillOffer(R) {
   const O = DATA.result.offer;
@@ -1158,6 +1281,7 @@ function fillOffer(R) {
   $('offerLine').textContent = smart((low && O.byArea && O.byArea[low.key]) || O.line);
   $('offerBand').textContent = smart(R.offerLine);
   $('offerBand').hidden = !R.offerLine;
+  fillPlan(R);
   const how = $('offerHow');
   how.textContent = '';
   [].concat(O.how).forEach((line) => { const p = document.createElement('p'); p.textContent = smart(line); how.appendChild(p); });
@@ -1336,7 +1460,13 @@ $('restart').addEventListener('click', () => {
   guard();
   showQuestion(0);
 });
-$('offerGo').addEventListener('click', () => save('offer'));
+$('offerGo').addEventListener('click', (e) => {
+  if (view.s !== 'result' || $('offer').hidden) {
+    e.preventDefault();
+    return;
+  }
+  save('offer');
+});
 $('community').addEventListener('click', () => save('community'));
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
