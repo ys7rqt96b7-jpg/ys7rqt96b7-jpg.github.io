@@ -48,16 +48,20 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .brand .sep { color: var(--steel); }
 
 /* first screen */
-#start .brand { position: relative; z-index: 2; }
-.art-box { position: relative; flex: 1 1 auto; min-height: 184px; max-height: calc(var(--vh) * 56); margin: calc(-34px - env(safe-area-inset-top)) -20px 0; }
-.art { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
-.title { margin-top: 2px; line-height: .92; color: var(--gold); font-size: clamp(46px, 15.6vw, 70px); letter-spacing: .004em;
+.avatar { margin-top: 16px; font-size: 14px; letter-spacing: .04em; color: var(--steel-text); }
+#testNo { margin-top: 8px; }
+.title { margin-top: 5px; line-height: .92; color: var(--gold); font-size: clamp(38px, 13vw, 58px); letter-spacing: .004em;
+  text-wrap: balance;
   text-shadow: 0 4px 0 var(--ink), 0 0 28px rgba(0, 0, 0, .6); }
-.title small { display: block; font-size: .5em; letter-spacing: .06em; color: var(--cream); margin-bottom: .1em; }
-.meta { margin-top: 12px; font-size: 17px; letter-spacing: .08em; color: var(--steel-text); }
-.gets { list-style: none; margin-top: 12px; display: grid; gap: 7px; }
-.gets li { position: relative; padding-left: 22px; font-size: 17px; font-weight: 650; line-height: 1.3; }
-.gets li::before { content: ""; position: absolute; left: 1px; top: .5em; width: 11px; height: 4px; border-radius: 2px; background: var(--gold); }
+.subhead { margin-top: 10px; font-size: 17px; line-height: 1.35; }
+.preview { --preview-num: clamp(48px, calc(var(--vh) * 12.9), 120px); margin-top: 10px; }
+.preview .num { height: var(--preview-num); width: calc(var(--preview-num) * 1.5); }
+.preview .of { font-size: 17px; }
+.preview .scale { height: 7px; margin-top: 14px; }
+.preview .areas { gap: 3px; margin-top: 10px; }
+.preview .arow { padding-block: 1px; border-block-width: 0; }
+.preview .arow .lbl { font-size: 13px; line-height: 1.15; }
+.preview .cell { height: 10px; }
 .namebox { margin-top: clamp(14px, calc(var(--vh) * 2.6), 24px); }
 .name-label { display: block; font-size: 15px; font-weight: 750; letter-spacing: .01em; color: var(--cream2); }
 .name-input { display: block; width: 100%; height: 54px; margin-top: 7px; padding: 0 16px; border-radius: 12px;
@@ -240,12 +244,27 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
   color: var(--steel-text); font-size: 17px; font-weight: 700; border-radius: 10px; }
 .restart svg { width: 18px; height: 18px; }
 
+@media (max-height: 700px) {
+  .preview { --preview-num: clamp(40px, calc(var(--vh) * 11), 78px); }
+  #start .namebox, #start #go { margin-top: 12px; }
+}
 @media (max-height: 620px) {
-  .art-box { min-height: 118px; }   /* a short screen keeps the name box and «Empezar» in view; the drawing gives way */
+  .avatar { margin-top: 10px; }
+  .title { font-size: clamp(36px, 11vw, 50px); }
+  .subhead { margin-top: 8px; }
+  .preview { --preview-num: 40px; margin-top: 8px; }
+  .preview .areas { gap: 1px; margin-top: 8px; }
+  .preview .arow { padding-block: 0; }
+  .preview .arow .lbl { font-size: 12px; }
+  .preview .cell { height: 8px; }
+  #start .namebox, #start #go, #start .fine { margin-top: 9px; }
   .kicker { font-size: 14px; }
   .standard { font-size: 12.5px; line-height: 1.35; }
   .band { font-size: 17px; }
   .fold { padding-top: calc(10px + env(safe-area-inset-top)); }
+}
+@media (max-height: 500px) {
+  .preview { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -299,71 +318,20 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 
 <section id="start" class="screen">
   <header class="brand d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="#f4b63f" stroke-width="3.4"/><circle cx="12" cy="12" r="3.1" fill="#e9e4d6"/></svg><span>Mi Mejor Yo</span></header>
-  <div class="art-box">
-  <svg class="art" viewBox="0 0 400 236" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="-400" x2="0" y2="236">
-        <stop offset="0" stop-color="#ffd678" stop-opacity=".32"/><stop offset=".5" stop-color="#ffd678" stop-opacity=".36"/>
-        <stop offset=".72" stop-color="#f4b63f" stop-opacity=".3"/><stop offset=".9" stop-color="#f4b63f" stop-opacity=".1"/><stop offset="1" stop-color="#f4b63f" stop-opacity="0"/>
-      </linearGradient>
-      <radialGradient id="halo"><stop offset="0" stop-color="#ffce6e" stop-opacity=".36"/><stop offset="1" stop-color="#ffce6e" stop-opacity="0"/></radialGradient>
-      <radialGradient id="screenGlow"><stop offset="0" stop-color="#78d2ff" stop-opacity=".62"/><stop offset="1" stop-color="#78d2ff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1424" stop-opacity="0"/><stop offset="1" stop-color="#0e1424"/></linearGradient>
-      <filter id="soft" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
-      <clipPath id="npcHead"><circle cx="0" cy="-113" r="14"/></clipPath>
-      <!-- one of the crowd: hunched, eyes down on the phone, face lit cyan from below -->
-      <g id="npc">
-        <path d="M-14 -58 L-13 0 H-3 L-1 -58 Z M1 -58 L3 0 H13 L14 -58 Z" fill="#1b2230" stroke="#05070d" stroke-width="2"/>
-        <path d="M-25 -92 C-25 -104 -15 -110 0 -110 C15 -110 25 -104 25 -92 L23 -56 C15 -52 -15 -52 -23 -56 Z" fill="currentColor" stroke="#05070d" stroke-width="2"/>
-        <path d="M-15 -106 C-12 -100 12 -100 15 -106" fill="none" stroke="#05070d" stroke-width="2" opacity=".7"/>
-        <path d="M-22 -92 L-26 -71 L-8 -79 M22 -92 L26 -71 L8 -79" fill="none" stroke="#05070d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M-22 -92 L-26 -71 L-8 -79 M22 -92 L26 -71 L8 -79" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="0" cy="-84" r="30" fill="url(#screenGlow)"/>
-        <rect x="-7" y="-86" width="14" height="9" rx="2" fill="#c9eeff" stroke="#05070d" stroke-width="1.5"/>
-        <circle cx="-8" cy="-79" r="4" fill="#5a6378" stroke="#05070d" stroke-width="1.5"/>
-        <circle cx="8" cy="-79" r="4" fill="#5a6378" stroke="#05070d" stroke-width="1.5"/>
-        <circle cx="0" cy="-113" r="14" fill="#5a6378" stroke="#05070d" stroke-width="2"/>
-        <ellipse cx="0" cy="-101" rx="13" ry="7" fill="#78d2ff" opacity=".6" clip-path="url(#npcHead)"/>
-        <path d="M-8 -109 q3 2.4 6 0 M2 -109 q3 2.4 6 0" fill="none" stroke="#05070d" stroke-width="1.7" stroke-linecap="round"/>
-      </g>
-      <!-- the one who steps out: head up, in the light -->
-      <g id="hero">
-        <path d="M-21 -76 L-19 0 H-3 L-1 -76 Z M1 -76 L3 0 H19 L21 -76 Z" fill="#878c96" stroke="#05070d" stroke-width="2.5"/>
-        <path d="M-32 -138 C-42 -120 -43 -100 -36 -84 M32 -138 C42 -120 43 -100 36 -84" fill="none" stroke="#05070d" stroke-width="19" stroke-linecap="round"/>
-        <path d="M-32 -138 C-42 -120 -43 -100 -36 -84 M32 -138 C42 -120 43 -100 36 -84" fill="none" stroke="#1b2745" stroke-width="14" stroke-linecap="round"/>
-        <path d="M-34 -140 C-34 -155 -20 -160 0 -160 C20 -160 34 -155 34 -140 L31 -72 C20 -67 -20 -67 -31 -72 Z" fill="#1b2745" stroke="#05070d" stroke-width="2.5"/>
-        <path d="M-20 -158 C-23 -146 -12 -136 0 -136 C12 -136 23 -146 20 -158" fill="#141e36" stroke="#05070d" stroke-width="2.2"/>
-        <ellipse cx="-19.5" cy="-178" rx="4.5" ry="7" fill="#e9e4d6" stroke="#05070d" stroke-width="2"/>
-        <ellipse cx="19.5" cy="-178" rx="4.5" ry="7" fill="#e9e4d6" stroke="#05070d" stroke-width="2"/>
-        <circle cx="0" cy="-182" r="20.5" fill="#e9e4d6" stroke="#05070d" stroke-width="2.5"/>
-        <path d="M-15 -196 A20.5 20.5 0 0 1 15 -196" fill="none" stroke="#ffce6e" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M-30 -149 C-22 -157 22 -157 30 -149" fill="none" stroke="#f4b63f" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M-38 -128 C-41 -118 -42 -106 -40 -96 M38 -128 C41 -118 42 -106 40 -96" fill="none" stroke="#f4b63f" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-      </g>
-    </defs>
-    <polygon points="150,-400 250,-400 322,236 78,236" fill="url(#beam)" filter="url(#soft)"/>
-    <ellipse cx="200" cy="96" rx="122" ry="92" fill="url(#halo)"/>
-    <g opacity=".5">
-      <use href="#npc" transform="translate(30 194) scale(.6)" color="#2c3445"/>
-      <use href="#npc" transform="translate(84 190) scale(.6)" color="#2c3445"/>
-      <use href="#npc" transform="translate(138 196) scale(.6)" color="#2c3445"/>
-      <use href="#npc" transform="translate(262 196) scale(.6)" color="#2c3445"/>
-      <use href="#npc" transform="translate(316 190) scale(.6)" color="#2c3445"/>
-      <use href="#npc" transform="translate(370 194) scale(.6)" color="#2c3445"/>
-    </g>
-    <use href="#hero" transform="translate(200 250)"/>
-    <use href="#npc" transform="translate(58 272) scale(.95)" color="#3a4456"/>
-    <use href="#npc" transform="translate(126 280) scale(.95)" color="#3a4456"/>
-    <use href="#npc" transform="translate(274 280) scale(.95)" color="#3a4456"/>
-    <use href="#npc" transform="translate(342 272) scale(.95)" color="#3a4456"/>
-    <rect x="-400" y="196" width="1200" height="40" fill="url(#fade)"/>
-  </svg>
+  <p class="avatar d" data-w="avatar"></p>
+  <p class="kicker d" id="testNo"></p>
+  <h1 class="title d" data-w="headline"></h1>
+  <p class="subhead" data-w="subhead"></p>
+  <div class="preview" id="preview" aria-hidden="true">
+    <div class="score">
+      <svg class="num" id="previewNum" focusable="false"><title></title></svg>
+      <span class="of d" id="previewOf"></span>
+    </div>
+    <div class="scale"><div class="tick" style="left: 80%"><span class="d">80</span></div></div>
+    <div class="areas" id="previewAreas"></div>
   </div>
-  <h1 class="title d"><small id="testNo"></small>MejorYoísta</h1>
-  <p class="meta d" data-w="meta"></p>
-  <ul class="gets" id="gets"></ul>
   <div class="namebox" id="namebox">
-    <label class="name-label" for="name" data-w="nameLabel"></label>
+    <label class="name-label" id="nameLabel" for="name"></label>
     <input class="name-input" id="name" type="text" maxlength="60" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-invalid="false">
     <p class="name-error" id="nameError" role="alert" hidden></p>
   </div>
@@ -832,13 +800,12 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
   "days": 21
  },
  "written": {
-  "testNo": "Test [N]",
-  "meta": "15 preguntas",
-  "gets": [
-   "Tu número, de 0 a 100.",
-   "Lo que más te está frenando.",
-   "Y por dónde empezar."
-  ],
+   "avatar": "Para el hombre que sabe qué hacer y no lo hace",
+   "testNo": "Test [N] MejorYoísta",
+   "headline": "¿Cuánto sacas de 100?",
+   "subhead": "15 preguntas. Te dice tu número, lo que más te frena y por dónde empezar.",
+   "instagramLabel": "Tu Instagram",
+   "instagramPlaceholder": "@tuusuario",
   "nameLabel": "Tu nombre en la Hermandad",
   "nameError": "Escribe tu nombre para empezar",
   "start": "Empezar",
@@ -1045,6 +1012,7 @@ const GLYPHS = {
   '7': { w: 56, d: 'M-4 9H47L21 110' },
   '8': { w: 56, d: 'M23 50H33A12 12 0 0 0 45 38V21A12 12 0 0 0 33 9H23A12 12 0 0 0 11 21V38A12 12 0 0 0 23 50ZM22 50H34A13 13 0 0 1 47 63V78A13 13 0 0 1 34 91H22A13 13 0 0 1 9 78V63A13 13 0 0 1 22 50Z' },
   '9': { w: 56, d: 'M9 72V78A13 13 0 0 0 22 91H34A13 13 0 0 0 47 78V22A13 13 0 0 0 34 9H22A13 13 0 0 0 9 22V37A13 13 0 0 0 22 50H47' },
+  '?': { w: 56, d: 'M9 29V22A13 13 0 0 1 22 9H34A13 13 0 0 1 47 22V32C47 48 28 45 28 62V67M28 82V100' },
 };
 const TRACK = 7;
 const widthOf = (s) => [...s].reduce((w, ch) => w + GLYPHS[ch].w + TRACK, -TRACK);
@@ -1065,9 +1033,63 @@ function drawNumber(svg, value, finalValue) {
   if (title) svg.insertBefore(title, svg.firstChild);
 }
 
+function buildPreview() {
+  $('previewOf').textContent = DATA.result.scoreLine.split('[N]')[1].trim().replace(/\.$/, '');
+  DATA.areas.forEach((area, i) => {
+    const row = document.createElement('div');
+    row.className = 'arow';
+    const label = document.createElement('span');
+    label.className = 'lbl d';
+    label.textContent = area.name;
+    const cells = document.createElement('span');
+    cells.className = 'cells';
+    for (let c = 0; c < PER_AREA[i]; c++) {
+      const cell = document.createElement('i');
+      cell.className = 'cell';
+      cells.appendChild(cell);
+    }
+    row.append(label, cells);
+    $('previewAreas').appendChild(row);
+  });
+}
+
+const previewMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let previewTick, previewTimeout;
+function drawPreview(value) {
+  const num = $('previewNum');
+  num.querySelector('title').textContent = value;
+  drawNumber(num, value, value);
+}
+function stopPreview() {
+  clearInterval(previewTick);
+  clearTimeout(previewTimeout);
+}
+function startPreview() {
+  stopPreview();
+  if ($('start').hidden) return;
+  if (previewMotion.matches) {
+    drawPreview('??');
+    return;
+  }
+  let last = -1;
+  const roll = () => {
+    last = (last + 1 + Math.floor(Math.random() * 100)) % 101;
+    drawPreview(String(last));
+  };
+  roll();
+  previewTick = setInterval(roll, 90);
+  previewTimeout = setTimeout(() => {
+    clearInterval(previewTick);
+    drawPreview('??');
+    previewTimeout = setTimeout(startPreview, 3000);
+  }, 2200);
+}
+
 // ---- screens ----
 function show(id) {
   for (const s of ['start', 'quiz', 'result']) $(s).hidden = s !== id;
+  if (id === 'start') startPreview();
+  else stopPreview();
   window.scrollTo(0, 0);
 }
 function guard() {
@@ -1433,8 +1455,10 @@ function save(event, extra) {
 
 // ---- start ----
 document.querySelectorAll('[data-w]').forEach((el) => { el.textContent = W[el.dataset.w]; });
-W.gets.forEach((line) => { const li = document.createElement('li'); li.textContent = line; $('gets').appendChild(li); });
 $('testNo').textContent = W.testNo.replace('[N]', String(WHICH.n));
+buildPreview();
+previewMotion.addEventListener('change', startPreview);
+startPreview();
 $('community').href = COMMUNITY_URL;
 $('offerGo').href = PROTOCOLO_URL;
 buildProgress();
@@ -1447,8 +1471,13 @@ if (OPENS) {
   for (const id of ['namebox', 'go', 'privacy']) $(id).hidden = true;
 }
 
-// his name in the Hermandad: required (2 to 60 letters), remembered on this phone for next time
+// contact as typed: required, remembered on this phone for next time
 const nameBox = $('name');
+// Skool first (Alex, 29 Nov 2026): the Test lives inside the Hermandad, so the field asks for his name there. The Instagram
+// label is kept only for a page opened with ig=1, which nothing links to today.
+const fromInstagram = new URLSearchParams(location.search).get('ig') === '1';
+$('nameLabel').textContent = fromInstagram ? W.instagramLabel : W.nameLabel;
+if (fromInstagram) nameBox.placeholder = W.instagramPlaceholder;
 nameBox.value = (() => { const s = readStore().name; return typeof s === 'string' ? T.cleanName(s).slice(0, 60) : ''; })();
 function nameState() {
   const ok = T.nameOk(nameBox.value);
