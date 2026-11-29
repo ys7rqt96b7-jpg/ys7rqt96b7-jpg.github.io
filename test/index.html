@@ -203,6 +203,12 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .plan-does li::before { content: ""; position: absolute; left: 1px; top: .78em; width: 11px; height: 4px; border-radius: 2px; background: var(--gold); }
 .plan-test { display: inline-block; margin-top: 10px; padding: 4px 10px 3px; border-radius: 8px; background: var(--well); font-size: 14px; letter-spacing: .1em; color: var(--cyan); }
 .plan-after { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--cream2); }
+.doubts { margin-top: 22px; }
+.doubt-list dt { margin-top: 12px; font-size: 17px; line-height: 1.35; font-weight: 750; color: var(--cream); }
+.doubt-list dd { margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: var(--cream2); }
+.stay { margin-top: 22px; padding: 14px 16px 15px; border-radius: 14px; border: 2px solid var(--warn); background: rgba(8, 11, 20, .55); }
+.stay-title { font-size: 16px; letter-spacing: .12em; color: var(--warn); }
+.stay-line { margin-top: 7px; font-size: 19px; line-height: 1.38; font-weight: 700; color: var(--cream); }
 .offer-how { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--cream2); }
 .offer-how p + p { margin-top: 10px; }
 .guar { margin-top: 22px; padding: 14px 14px 4px; border-radius: 14px; background: rgba(8, 11, 20, .55); box-shadow: inset 0 0 0 1px var(--line); }
@@ -427,10 +433,12 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
         <p class="plan-after" id="planAfter"></p>
       </div>
       <div class="offer-how" id="offerHow"></div>
+      <div class="doubts" id="doubts"><h3 class="guar-title d" id="doubtsTitle"></h3><dl class="doubt-list" id="doubtList"></dl></div>
       <div class="guar">
         <h3 class="guar-title d" id="guarTitle"></h3>
         <ul class="guar-list" id="guarList"></ul>
       </div>
+      <div class="stay" id="stay"><h3 class="stay-title d" id="stayTitle"></h3><p class="stay-line" id="stayLine"></p></div>
       <p class="offer-price" id="offerPrice"></p>
       <p class="offer-start d" id="offerStart"></p>
       <a class="btn btn-gold d" id="offerGo" target="_blank" rel="noopener"><span id="offerButton"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -796,7 +804,15 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
      "test": "Día 84 · Test 5"
     }
    ],
-   "after": "La gente que te conoce lo va a notar antes de que se lo cuentes."
+   "after": "La gente que te conoce lo va a notar antes de que se lo cuentes.",
+   "doubtsTitle": "Lo que seguro estás pensando",
+   "doubts": [
+    {"q": "No tengo tiempo.", "a": "Son 30 a 45 minutos al día. Tú eliges la hora."},
+    {"q": "Ya lo intenté y siempre vuelvo a lo mismo.", "a": "Lo intentaste a pura fuerza de voluntad. Aquí cambias cómo te ves, y por eso se queda."},
+    {"q": "¿Y si me atoro?", "a": "Cada día me escribes cómo te fue. Yo te leo y te respondo."},
+    {"q": "¿Y si no es para mí?", "a": "Tienes 14 días para probarlo. Si no es para ti, te devuelvo tu dinero."}
+   ],
+   "costTitle": "Lo que te cuesta seguir igual"
   },
   "notFor": {
    "min": 80,
@@ -998,7 +1014,7 @@ function doneTests() {                                    // {test number: {scor
   return out;
 }
 
-const smart = (s) => s.replace(/"([^"]*)"/g, '“$1”');
+const smart = (s) => s;   // quotes stay straight (Alex, 28 Nov 2026: only the straight double quote in anything he or a member reads)
 
 // A headline set in lines that read: each sentence starts a line, and a test's number, a count of days or stages, or a
 // date never breaks apart. The words and their spaces stay exactly as written (the element's text is the same string).
@@ -1265,6 +1281,19 @@ function fillPlan(R) {
     list.appendChild(li);
   });
   $('planAfter').textContent = smart(P.after);
+  $('doubtsTitle').textContent = P.doubtsTitle;
+  const dl = $('doubtList');
+  dl.textContent = '';
+  (P.doubts || []).forEach((x) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = smart('"' + x.q + '"');
+    dd.textContent = smart(x.a);
+    dl.append(dt, dd);
+  });
+  $('doubts').hidden = !(P.doubts && P.doubts.length);
+  $('stayTitle').textContent = P.costTitle;                    // his own cost, the one the Test worked out for his lowest area
+  $('stayLine').textContent = R.cost ? smart(R.cost) : '';
+  $('stay').hidden = !R.cost;
 }
 
 // ---- the offer: the Protocolo, the main way out (every word from result.offer) ----
